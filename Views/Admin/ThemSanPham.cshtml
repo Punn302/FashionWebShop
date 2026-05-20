@@ -1,0 +1,241 @@
+﻿@model Web_Shop.tblSanPham
+@{
+    ViewBag.Title = "Thêm sản phẩm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-gray-900">Thêm sản phẩm mới</h1>
+        <a href="@Url.Action("SanPham", "Admin")" class="text-gray-600 hover:text-gray-900 flex items-center gap-2">
+            <span class="material-symbols-outlined">arrow_back</span>
+            Quay lại
+        </a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+        @using (Html.BeginForm("ThemSanPham", "Admin", FormMethod.Post, new { @class = "space-y-6", enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Tên sản phẩm *</label>
+                    @Html.TextBoxFor(model => model.TenSP, new { @class = "w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary", required = "required" })
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Danh mục *</label>
+                    @Html.DropDownListFor(model => model.MaLoai, new SelectList(ViewBag.DanhMuc, "MaLoai", "TenLoai"), "Chọn danh mục", new { @class = "w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary", required = "required" })
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Thương hiệu *</label>
+                    @Html.DropDownListFor(model => model.MaThuongHieu, new SelectList(ViewBag.ThuongHieu, "MaThuongHieu", "TenThuongHieu"), "Chọn thương hiệu", new { @class = "w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary", required = "required" })
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Khuyến mãi</label>
+                    @Html.DropDownListFor(model => model.MaKM, new SelectList(ViewBag.KhuyenMai, "MaKM", "TenKM"), "Không có khuyến mãi", new { @class = "w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" })
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Giá gốc *</label>
+                    @Html.TextBoxFor(model => model.GiaGoc, new { @class = "w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary", type = "number", min = "0", required = "required" })
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Giá bán *</label>
+                    @Html.TextBoxFor(model => model.GiaBan, new { @class = "w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary", type = "number", min = "0", required = "required" })
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Số lượng tồn *</label>
+                    @Html.TextBoxFor(model => model.SoLuongTon, new { @class = "w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary", type = "number", min = "0", required = "required" })
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Năm sản xuất</label>
+                    @Html.TextBoxFor(model => model.NamSX, new { @class = "w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary", type = "number", min = "2000", max = "2026" })
+                </div>
+            </div>
+
+            <!-- Mô tả ngắn -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Mô tả ngắn</label>
+                @Html.TextAreaFor(model => model.MoTaNgan, new { @class = "w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary", rows = "2", placeholder = "Mô tả ngắn gọn về sản phẩm" })
+            </div>
+
+            <!-- Mô tả chi tiết -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Mô tả chi tiết</label>
+                @Html.TextAreaFor(model => model.MoTaChiTiet, new { @class = "w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary", rows = "4", placeholder = "Mô tả chi tiết về sản phẩm" })
+            </div>
+
+            <!-- Ảnh đại diện -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Ảnh đại diện *</label>
+                <div class="mt-1 flex items-center">
+                    <input type="file"
+                           name="AnhDaiDienFile"
+                           id="AnhDaiDienFile"
+                           accept="image/*"
+                           class="hidden"
+                           onchange="previewImage(this, 'main')"
+                           required />
+
+                    @Html.HiddenFor(model => model.AnhDaiDien, new { id = "AnhDaiDien" })
+
+                    <button type="button"
+                            onclick="document.getElementById('AnhDaiDienFile').click()"
+                            class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors flex items-center gap-2">
+                        <span class="material-symbols-outlined">upload</span>
+                        Chọn ảnh đại diện
+                    </button>
+
+                    <span id="mainFileName" class="ml-3 text-sm text-gray-500">Chưa có file nào được chọn</span>
+                </div>
+
+                <div id="mainImagePreview" class="mt-2 hidden">
+                    <img id="mainPreview" class="h-40 w-auto rounded-lg border" src="" alt="Preview" />
+                </div>
+            </div>
+
+            <!-- Hình ảnh chi tiết (2 ảnh) -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Hình ảnh chi tiết (Tối đa 2 ảnh)</label>
+
+                <!-- Ảnh chi tiết 1 -->
+                <div class="mb-4">
+                    <div class="flex items-center mb-2">
+                        <label class="text-sm font-medium text-gray-600">Ảnh chi tiết 1</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="file"
+                               name="HinhAnhFile1"
+                               id="HinhAnhFile1"
+                               accept="image/*"
+                               class="hidden"
+                               onchange="previewImage(this, 'detail1')" />
+
+                        <button type="button"
+                                onclick="document.getElementById('HinhAnhFile1').click()"
+                                class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined">add_photo_alternate</span>
+                            Chọn ảnh 1
+                        </button>
+
+                        <span id="detail1FileName" class="ml-3 text-sm text-gray-500">Chưa chọn</span>
+
+                        <button type="button"
+                                onclick="removeImage('detail1')"
+                                class="ml-3 px-2 py-1 text-sm text-red-600 hover:text-red-800 hidden"
+                                id="removeDetail1Btn">
+                            Xóa
+                        </button>
+                    </div>
+                    <div id="detail1ImagePreview" class="mt-2 hidden">
+                        <img id="detail1Preview" class="h-32 w-auto rounded-lg border" src="" alt="Preview" />
+                    </div>
+                </div>
+
+                <!-- Ảnh chi tiết 2 -->
+                <div>
+                    <div class="flex items-center mb-2">
+                        <label class="text-sm font-medium text-gray-600">Ảnh chi tiết 2</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="file"
+                               name="HinhAnhFile2"
+                               id="HinhAnhFile2"
+                               accept="image/*"
+                               class="hidden"
+                               onchange="previewImage(this, 'detail2')" />
+
+                        <button type="button"
+                                onclick="document.getElementById('HinhAnhFile2').click()"
+                                class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined">add_photo_alternate</span>
+                            Chọn ảnh 2
+                        </button>
+
+                        <span id="detail2FileName" class="ml-3 text-sm text-gray-500">Chưa chọn</span>
+
+                        <button type="button"
+                                onclick="removeImage('detail2')"
+                                class="ml-3 px-2 py-1 text-sm text-red-600 hover:text-red-800 hidden"
+                                id="removeDetail2Btn">
+                            Xóa
+                        </button>
+                    </div>
+                    <div id="detail2ImagePreview" class="mt-2 hidden">
+                        <img id="detail2Preview" class="h-32 w-auto rounded-lg border" src="" alt="Preview" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checkbox trạng thái -->
+            <div class="flex items-center">
+                @Html.CheckBox("TrangThai", true, new { @class = "h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" })
+                <label class="ml-2 block text-sm text-gray-900">Sản phẩm đang bán</label>
+            </div>
+
+            <!-- Nút submit -->
+            <div class="flex justify-end gap-3 pt-4">
+                <a href="@Url.Action("SanPham", "Admin")" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                    Hủy
+                </a>
+                <button type="submit" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors flex items-center gap-2">
+                    <span class="material-symbols-outlined">add</span>
+                    Thêm sản phẩm
+                </button>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    // Xử lý preview ảnh
+    function previewImage(input, type) {
+        const fileNameDisplay = document.getElementById(type + 'FileName');
+        const imagePreview = document.getElementById(type + 'ImagePreview');
+        const preview = document.getElementById(type + 'Preview');
+        const removeBtn = document.getElementById('remove' + type.charAt(0).toUpperCase() + type.slice(1) + 'Btn');
+
+        if (input.files && input.files[0]) {
+            const fileName = input.files[0].name;
+            fileNameDisplay.textContent = fileName;
+
+            // Hiển thị nút xóa cho ảnh chi tiết
+            if (type.startsWith('detail')) {
+                if (removeBtn) removeBtn.classList.remove('hidden');
+            }
+
+            // Hiển thị preview
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                imagePreview.classList.remove('hidden');
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    // Xóa ảnh đã chọn (cho ảnh chi tiết)
+    function removeImage(type) {
+        const input = document.getElementById('HinhAnhFile' + type.slice(-1));
+        const fileNameDisplay = document.getElementById(type + 'FileName');
+        const imagePreview = document.getElementById(type + 'ImagePreview');
+        const removeBtn = document.getElementById('remove' + type.charAt(0).toUpperCase() + type.slice(1) + 'Btn');
+
+        // Reset input file
+        input.value = '';
+
+        // Reset hiển thị
+        fileNameDisplay.textContent = 'Chưa chọn';
+        imagePreview.classList.add('hidden');
+
+        // Ẩn nút xóa
+        if (removeBtn) removeBtn.classList.add('hidden');
+    }
+</script>

@@ -1,0 +1,142 @@
+﻿@{
+    ViewBag.Title = "Đăng ký";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header text-white text-center py-3"
+                     style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+
+                    <h3 class="card-title mb-0">
+                        <i class="bi bi-person-plus-fill me-2"></i>Đăng ký tài khoản
+                    </h3>
+                </div>
+                <div class="card-body p-4">
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>@ViewBag.Error
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    @using (Html.BeginForm("RegisterSubmit", "User", FormMethod.Post))
+                    {
+                        <div class="row">
+                            <!-- Họ tên -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Họ và tên <span class="text-danger">*</span></label>
+                                <input type="text" name="TenKH" class="form-control" required placeholder="Nhập họ và tên">
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Email <span class="text-danger">*</span></label>
+                                <input type="email" name="Email" class="form-control" required placeholder="Nhập email">
+                            </div>
+
+                            <!-- Mật khẩu -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Mật khẩu <span class="text-danger">*</span></label>
+                                <input type="password" name="MatKhau" class="form-control" required placeholder="Nhập mật khẩu">
+                            </div>
+
+                            <!-- Xác nhận mật khẩu -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Xác nhận mật khẩu <span class="text-danger">*</span></label>
+                                <input type="password" name="XacNhanMatKhau" class="form-control" required placeholder="Xác nhận mật khẩu">
+                            </div>
+
+                            <!-- Giới tính -->
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">Giới tính</label>
+                                <select name="GioiTinh" class="form-select">
+                                    <option value="">Chọn giới tính</option>
+                                    <option value="Nam">Nam</option>
+                                    <option value="Nữ">Nữ</option>
+                                    <option value="Khác">Khác</option>
+                                </select>
+                            </div>
+
+                            <!-- Ngày sinh -->
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">Ngày sinh</label>
+                                <input type="date" name="NgaySinh" class="form-control">
+                            </div>
+
+                            <!-- Điện thoại -->
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">Số điện thoại</label>
+                                <input type="tel" name="DienThoai" class="form-control" placeholder="Nhập số điện thoại">
+                            </div>
+
+                            <!-- Địa chỉ -->
+                            <div class="col-12 mb-4">
+                                <label class="form-label fw-bold">Địa chỉ</label>
+                                <textarea name="DiaChi" class="form-control" rows="2" placeholder="Nhập địa chỉ"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                            <label class="form-check-label" for="agreeTerms">
+                                Tôi đồng ý với <a href="#" class="text-decoration-none">điều khoản sử dụng</a> và <a href="#" class="text-decoration-none">chính sách bảo mật</a>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn  w-100 py-2 mb-3 text-light" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="bi bi-person-check-fill me-2"></i>ĐĂNG KÝ
+                        </button>
+
+                        <div class="text-center">
+                            <p class="mb-0">
+                                Đã có tài khoản?
+                                <a href="@Url.Action("Login", "User")" class="text-decoration-none fw-bold text-primary">Đăng nhập ngay</a>
+                            </p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control:focus, .form-select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+</style>
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            // Validate form
+            $('form').submit(function (e) {
+                var password = $('input[name="MatKhau"]').val();
+                var confirmPassword = $('input[name="XacNhanMatKhau"]').val();
+
+                if (password !== confirmPassword) {
+                    e.preventDefault();
+                    alert('Mật khẩu xác nhận không khớp!');
+                    return false;
+                }
+
+                if (password.length < 6) {
+                    e.preventDefault();
+                    alert('Mật khẩu phải có ít nhất 6 ký tự!');
+                    return false;
+                }
+
+                return true;
+            });
+
+            // Set max date for birth date (18 years ago)
+            var today = new Date();
+            var maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+            $('input[name="NgaySinh"]').attr('max', maxDate.toISOString().split('T')[0]);
+        });
+    </script>
+}

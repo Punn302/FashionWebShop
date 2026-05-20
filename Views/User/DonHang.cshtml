@@ -1,0 +1,80 @@
+﻿@model List<Web_Shop.Models.DonHangViewModel>
+@{
+    ViewBag.Title = "Đơn hàng của tôi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Đơn hàng của tôi</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-receipt display-1 text-muted"></i>
+            <h3 class="text-muted mt-3">Chưa có đơn hàng</h3>
+            <p class="text-muted">Hãy mua sắm và tạo đơn hàng đầu tiên của bạn</p>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-primary mt-3">
+                <i class="bi bi-bag me-2"></i>Mua sắm ngay
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Mã đơn hàng</th>
+                                <th>Ngày đặt</th>
+                                <th>Số lượng SP</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Thanh toán</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var donHang in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>#@donHang.MaHD</strong>
+                                    </td>
+                                    <td>@donHang.NgayLap.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td>@donHang.SoLuongSanPham sản phẩm</td>
+                                    <td class="fw-bold text-success">@string.Format("{0:N0}", donHang.TongTien) VNĐ</td>
+                                    <td>
+                                        <span class="badge
+                                            @(donHang.TinhTrang == "Đã giao thành công" ? "bg-success" :
+                                              donHang.TinhTrang == "Đang giao hàng" ? "bg-primary" :
+                                              donHang.TinhTrang == "Đã hủy" ? "bg-danger" : "bg-warning")">
+                                            @donHang.TinhTrang
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @if (donHang.DaThanhToan)
+                                        {
+                                            <span class="badge bg-success">Đã thanh toán</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning">Chưa thanh toán</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <a href="@Url.Action("ChiTietDonHang", "User", new { id = donHang.MaHD })"
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-eye me-1"></i>Chi tiết
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</div>

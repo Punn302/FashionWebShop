@@ -1,0 +1,245 @@
+﻿@{
+    ViewBag.Title = "Xem báo cáo";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    string fileName = ViewBag.FileName as string;
+    string content = ViewBag.Content as string;
+}
+
+<div class="p-6">
+    <div class="max-w-6xl mx-auto">
+
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-6">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">Xem báo cáo</h1>
+                <p class="text-sm text-gray-600 mt-1">File: <span class="font-mono bg-gray-100 px-2 py-1 rounded">@fileName</span></p>
+            </div>
+            <div class="flex gap-3">
+                <a href="@Url.Action("DownloadBaoCao", "Admin", new { fileName = fileName })"
+                   class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">download</span>
+                    Tải file
+                </a>
+                <a href="@Url.Action("QuanLyBaoCao", "Admin")"
+                   class="bg-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-400 transition-colors flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">arrow_back</span>
+                    Quay lại
+                </a>
+            </div>
+        </div>
+
+        <!-- Nội dung file -->
+        <div class="bg-white rounded-lg shadow overflow-hidden mb-6">
+            <div class="border-b border-gray-200 px-6 py-4 bg-gray-50">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-semibold text-gray-900">Nội dung báo cáo</h2>
+                    <button onclick="saoChepNoiDung()"
+                            class="text-sm text-blue-600 hover:text-blue-800 flex items-center gap-1">
+                        <span class="material-symbols-outlined text-base">content_copy</span>
+                        Sao chép
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hiển thị nội dung -->
+            <div class="p-6">
+                @if (!string.IsNullOrEmpty(content))
+                {
+                    <div id="noiDungBaoCao" class="whitespace-pre-wrap font-mono text-sm bg-gray-50 p-4 rounded-lg border border-gray-200 overflow-auto max-h-[70vh]">
+                        @content
+                    </div>
+
+                    <!-- Thống kê -->
+                    <div class="mt-4 pt-4 border-t border-gray-200 text-sm text-gray-600">
+                        <div class="flex gap-6">
+                            <div>
+                                <span class="font-medium">Số dòng:</span>
+                                <span class="ml-2">@(content.Split('\n').Length)</span>
+                            </div>
+                            <div>
+                                <span class="font-medium">Số ký tự:</span>
+                                <span class="ml-2">@content.Length</span>
+                            </div>
+                            <div>
+                                <span class="font-medium">Loại file:</span>
+                                <span class="ml-2">.txt (Text)</span>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-12">
+                        <span class="material-symbols-outlined text-4xl text-gray-300 mb-4">description</span>
+                        <p class="text-gray-500">Không có nội dung</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Thao tác nhanh -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Thao tác nhanh</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <a href="@Url.Action("DownloadBaoCao", "Admin", new { fileName = fileName })"
+                   class="border border-green-600 text-green-600 p-4 rounded-lg hover:bg-green-50 transition-colors text-center">
+                    <span class="material-symbols-outlined text-2xl mb-2 block">download</span>
+                    <span class="font-medium">Tải xuống</span>
+                    <p class="text-sm text-gray-600 mt-1">Lưu về máy tính</p>
+                </a>
+
+                <button onclick="inBaoCao()"
+                        class="border border-blue-600 text-blue-600 p-4 rounded-lg hover:bg-blue-50 transition-colors text-center">
+                    <span class="material-symbols-outlined text-2xl mb-2 block">print</span>
+                    <span class="font-medium">In báo cáo</span>
+                    <p class="text-sm text-gray-600 mt-1">In ra giấy</p>
+                </button>
+
+                <a href="@Url.Action("XoaBaoCao", "Admin", new { fileName = fileName })"
+                   onclick="return confirm('Bạn có chắc chắn muốn xóa file này?')"
+                   class="border border-red-600 text-red-600 p-4 rounded-lg hover:bg-red-50 transition-colors text-center">
+                    <span class="material-symbols-outlined text-2xl mb-2 block">delete</span>
+                    <span class="font-medium">Xóa file</span>
+                    <p class="text-sm text-gray-600 mt-1">Xóa vĩnh viễn</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- File info -->
+        @{
+            var filePath = Server.MapPath($"~/Uploads/BaoCaoStaff/{fileName}");
+            if (System.IO.File.Exists(filePath))
+            {
+                var fileInfo = new FileInfo(filePath);
+                <div class="mt-6 bg-gray-50 rounded-lg p-4 text-sm text-gray-600">
+                    <h4 class="font-medium text-gray-900 mb-2">Thông tin file</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div>
+                            <span class="font-medium">Đường dẫn:</span>
+                            <p class="truncate font-mono text-xs">...@fileInfo.FullName.Substring(Math.Max(0, fileInfo.FullName.Length - 50))</p>
+                        </div>
+                        <div>
+                            <span class="font-medium">Kích thước:</span>
+                            <p>@((fileInfo.Length / 1024.0).ToString("0.00")) KB</p>
+                        </div>
+                        <div>
+                            <span class="font-medium">Ngày tạo:</span>
+                            <p>@fileInfo.CreationTime.ToString("dd/MM/yyyy HH:mm:ss")</p>
+                        </div>
+                        <div>
+                            <span class="font-medium">Sửa lần cuối:</span>
+                            <p>@fileInfo.LastWriteTime.ToString("dd/MM/yyyy HH:mm:ss")</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+<!-- Scripts -->
+<script>
+    // Sao chép nội dung
+    function saoChepNoiDung() {
+        const noiDung = document.getElementById('noiDungBaoCao').innerText;
+        navigator.clipboard.writeText(noiDung).then(() => {
+            // Hiển thị thông báo
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-green-600 text-white px-4 py-2 rounded-lg shadow-lg z-50';
+            notification.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">check_circle</span>
+                    <span>Đã sao chép nội dung!</span>
+                </div>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        });
+    }
+
+    // In báo cáo
+    function inBaoCao() {
+        const printContent = `
+            <html>
+                <head>
+                    <title>Báo cáo: @fileName</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; font-size: 12px; }
+                        .header { text-align: center; margin-bottom: 20px; }
+                        .content { white-space: pre-wrap; font-family: monospace; }
+                        .footer { margin-top: 30px; font-size: 10px; color: #666; }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h2>BÁO CÁO STAFF</h2>
+                        <p>File: @fileName</p>
+                        <p>Thời gian in: ${new Date().toLocaleString('vi-VN')}</p>
+                    </div>
+                    <hr>
+                    <div class="content">@content</div>
+                    <hr>
+                    <div class="footer">
+                        Hệ thống quản lý cửa hàng thời trang - In từ trang quản trị
+                    </div>
+                </body>
+            </html>
+        `;
+
+        const printWindow = window.open('', '_blank');
+        printWindow.document.write(printContent);
+        printWindow.document.close();
+        printWindow.focus();
+        printWindow.print();
+        printWindow.close();
+    }
+
+    // Tìm kiếm trong nội dung
+    function timKiemNoiDung() {
+        const tuKhoa = prompt('Nhập từ khóa cần tìm:', '');
+        if (tuKhoa) {
+            const noiDung = document.getElementById('noiDungBaoCao');
+            const content = noiDung.innerText;
+            const regex = new RegExp(`(${tuKhoa})`, 'gi');
+            const highlighted = content.replace(regex, '<mark>$1</mark>');
+            noiDung.innerHTML = highlighted;
+
+            // Cuộn đến từ đầu tiên tìm thấy
+            const firstMatch = noiDung.querySelector('mark');
+            if (firstMatch) {
+                firstMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    }
+</script>
+
+<style>
+    /* Highlight cho từ tìm kiếm */
+    mark {
+        background-color: yellow;
+        padding: 2px 0;
+    }
+
+    /* Custom scrollbar */
+    #noiDungBaoCao::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    #noiDungBaoCao::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+    }
+
+    #noiDungBaoCao::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 4px;
+    }
+
+        #noiDungBaoCao::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+</style>

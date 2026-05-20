@@ -1,0 +1,460 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\views\\home\\detail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\home\\detail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|d:\\dhth\\cnpm\\nop_bao_cao_word\\web_shop\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|d:\\dhth\\cnpm\\nop_bao_cao_word\\web_shop\\views\\admin\\themsanpham.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\admin\\themsanpham.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\views\\admin\\suakhuyenmai.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\admin\\suakhuyenmai.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\views\\admin\\khuyenmai.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\admin\\khuyenmai.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\views\\user\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\user\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\views\\user\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\user\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\views\\admin\\size.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\admin\\size.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\views\\admin\\mausac.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\admin\\mausac.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\views\\admin\\thuonghieu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\admin\\thuonghieu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\views\\admin\\danhmuc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\admin\\danhmuc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\views\\admin\\themkhuyenmai.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\admin\\themkhuyenmai.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\views\\admin\\xoasanpham.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\admin\\xoasanpham.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\views\\admin\\sanpham.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\admin\\sanpham.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\views\\staff\\chitietdonhang.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\staff\\chitietdonhang.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\controllers\\staffcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:controllers\\staffcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\views\\shared\\_stafflayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\shared\\_stafflayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\views\\user\\donhang.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\user\\donhang.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\views\\home\\_thuonghieu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\home\\_thuonghieu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\tblsanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:tblsanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\tblkhuyenmai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:tblkhuyenmai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\tblsize.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:tblsize.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\views\\admin\\themdanhmuc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{040DE2D7-CC18-41C6-B1EC-EA406FBA7D83}|Web_Shop.csproj|solutionrelative:views\\admin\\themdanhmuc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 14,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ThemSanPham.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\ThemSanPham.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\ThemSanPham.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\ThemSanPham.cshtml",
+              "RelativeToolTip": "Views\\Admin\\ThemSanPham.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAADwvzoAAADNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-17T13:14:04.495Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\User\\Register.cshtml",
+              "RelativeDocumentMoniker": "Views\\User\\Register.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\User\\Register.cshtml",
+              "RelativeToolTip": "Views\\User\\Register.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-09T02:48:01.201Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\User\\Login.cshtml",
+              "RelativeDocumentMoniker": "Views\\User\\Login.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\User\\Login.cshtml",
+              "RelativeToolTip": "Views\\User\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-09T02:47:58.583Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "MauSac.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\MauSac.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\MauSac.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\MauSac.cshtml",
+              "RelativeToolTip": "Views\\Admin\\MauSac.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAOBvwE4AAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T18:13:43.607Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Size.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\Size.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\Size.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\Size.cshtml",
+              "RelativeToolTip": "Views\\Admin\\Size.cshtml",
+              "ViewState": "AgIAABQAAAAAAAAAAKBrwE0AAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T18:13:23.949Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ThuongHieu.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\ThuongHieu.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\ThuongHieu.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\ThuongHieu.cshtml",
+              "RelativeToolTip": "Views\\Admin\\ThuongHieu.cshtml",
+              "ViewState": "AgIAAC0AAAAAAAAAAIBpwFoAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T18:09:25.096Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "DanhMuc.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\DanhMuc.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\DanhMuc.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\DanhMuc.cshtml",
+              "RelativeToolTip": "Views\\Admin\\DanhMuc.cshtml",
+              "ViewState": "AgIAADIAAAAAAAAAAKBrwF4AAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T18:06:02.247Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Controllers\\HomeController.cs",
+              "ViewState": "AgIAAH4AAAAAAAAAAAAowIUAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T10:39:11.582Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AdminController.cs",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "Controllers\\AdminController.cs",
+              "ViewState": "AgIAAL8AAAAAAAAAAAAqwNEAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T09:40:13.301Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "DonHang.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\User\\DonHang.cshtml",
+              "RelativeDocumentMoniker": "Views\\User\\DonHang.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\User\\DonHang.cshtml",
+              "RelativeToolTip": "Views\\User\\DonHang.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-06T13:09:49.095Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "SanPham.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\SanPham.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\SanPham.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\SanPham.cshtml",
+              "RelativeToolTip": "Views\\Admin\\SanPham.cshtml",
+              "ViewState": "AgIAAIEAAAAAAAAAAAAiwJoAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T17:35:04.113Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "StaffController.cs",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Controllers\\StaffController.cs",
+              "RelativeDocumentMoniker": "Controllers\\StaffController.cs",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Controllers\\StaffController.cs",
+              "RelativeToolTip": "Controllers\\StaffController.cs",
+              "ViewState": "AgIAAHUAAAAAAAAAAAA5wNsAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T13:20:01.273Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ThemKhuyenMai.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\ThemKhuyenMai.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\ThemKhuyenMai.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\ThemKhuyenMai.cshtml",
+              "RelativeToolTip": "Views\\Admin\\ThemKhuyenMai.cshtml",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAAADwAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-06T09:41:51.077Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "KhuyenMai.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\KhuyenMai.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\KhuyenMai.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\KhuyenMai.cshtml",
+              "RelativeToolTip": "Views\\Admin\\KhuyenMai.cshtml",
+              "ViewState": "AgIAAHsAAAAAAAAAAAAAAJwAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-06T09:41:23.81Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Detail.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Home\\Detail.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Detail.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Home\\Detail.cshtml",
+              "RelativeToolTip": "Views\\Home\\Detail.cshtml",
+              "ViewState": "AgIAAJ4AAAAAAAAAAAAiwLEAAABQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-06T10:26:30.744Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "tblSize.cs",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\tblSize.cs",
+              "RelativeDocumentMoniker": "tblSize.cs",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\tblSize.cs",
+              "RelativeToolTip": "tblSize.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T10:40:07.428Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "tblKhuyenMai.cs",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\tblKhuyenMai.cs",
+              "RelativeDocumentMoniker": "tblKhuyenMai.cs",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\tblKhuyenMai.cs",
+              "RelativeToolTip": "tblKhuyenMai.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABQAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T11:25:06.09Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "tblSanPham.cs",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\tblSanPham.cs",
+              "RelativeDocumentMoniker": "tblSanPham.cs",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\tblSanPham.cs",
+              "RelativeToolTip": "tblSanPham.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAA2wBUAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T11:25:17.511Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "XoaSanPham.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\XoaSanPham.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\XoaSanPham.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\XoaSanPham.cshtml",
+              "RelativeToolTip": "Views\\Admin\\XoaSanPham.cshtml",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAADUAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-08T17:49:54.44Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ChiTietDonHang.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Staff\\ChiTietDonHang.cshtml",
+              "RelativeDocumentMoniker": "Views\\Staff\\ChiTietDonHang.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Staff\\ChiTietDonHang.cshtml",
+              "RelativeToolTip": "Views\\Staff\\ChiTietDonHang.cshtml",
+              "ViewState": "AgIAAHgAAAAAAAAAAAAiwIcAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-06T13:17:20.026Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "_StaffLayout.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Shared\\_StaffLayout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_StaffLayout.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Shared\\_StaffLayout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_StaffLayout.cshtml",
+              "ViewState": "AgIAAEoAAAAAAAAAAFB2wGwAAABgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-06T13:15:28.236Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "_AdminLayout.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_AdminLayout.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_AdminLayout.cshtml",
+              "ViewState": "AgIAAHoAAAAAAAAAAKiDwLgAAABgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-06T09:44:00.187Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "_ThuongHieu.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Home\\_ThuongHieu.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\_ThuongHieu.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Home\\_ThuongHieu.cshtml",
+              "RelativeToolTip": "Views\\Home\\_ThuongHieu.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-06T11:35:27.032Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAIQAAAAAAAAAAAAAAK0AAAB7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-06T09:55:01.831Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "Controllers\\UserController.cs",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Controllers\\UserController.cs",
+              "RelativeToolTip": "Controllers\\UserController.cs",
+              "ViewState": "AgIAADUAAAAAAAAAAAAgwH0AAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T12:48:40.921Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "ThemDanhMuc.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\ThemDanhMuc.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\ThemDanhMuc.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\ThemDanhMuc.cshtml",
+              "RelativeToolTip": "Views\\Admin\\ThemDanhMuc.cshtml",
+              "ViewState": "AgIAABYAAAAAAAAAAEBVwCoAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-06T09:43:05.569Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SuaKhuyenMai.cshtml",
+              "DocumentMoniker": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\SuaKhuyenMai.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\SuaKhuyenMai.cshtml",
+              "ToolTip": "D:\\dhth\\cnpm\\nop_bao_cao_word\\Web_Shop\\Views\\Admin\\SuaKhuyenMai.cshtml",
+              "RelativeToolTip": "Views\\Admin\\SuaKhuyenMai.cshtml",
+              "ViewState": "AgIAAGUAAAAAAAAAAAAiwHgAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-06T09:42:38.822Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

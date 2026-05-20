@@ -1,0 +1,152 @@
+﻿@model List<Web_Shop.Models.CartItemViewModel>
+@{
+    ViewBag.Title = "Giỏ hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Giỏ hàng của bạn</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-cart-x display-1 text-muted"></i>
+            <h3 class="text-muted mt-3">Giỏ hàng trống</h3>
+            <p class="text-muted">Hãy thêm sản phẩm vào giỏ hàng để bắt đầu mua sắm</p>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-primary mt-3">
+                <i class="bi bi-arrow-left me-2"></i>Tiếp tục mua sắm
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr class="table-light">
+                                    <th scope="col">Sản phẩm</th>
+                                    <th scope="col" class="text-center">Đơn giá</th>
+                                    <th scope="col" class="text-center">Số lượng</th>
+                                    <th scope="col" class="text-end">Thành tiền</th>
+                                    <th scope="col" class="text-center">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="@Url.Content("~/Content/Images/SanPham/" + item.AnhDaiDien)"
+                                                     class="me-3 rounded" alt="@item.TenSP" width="60" height="60" style="object-fit: cover;">
+                                                <div>
+                                                    <div class="fw-bold">@item.TenSP</div>
+                                                    <small class="text-muted">
+                                                        Size: @item.TenSize |
+                                                        Màu: @item.TenMau
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">@string.Format("{0:N0}", item.GiaBan) VNĐ</td>
+                                        <td class="text-center">
+                                            <div class="d-flex align-items-center justify-content-center">
+                                                <a href="@Url.Action("UpdateCart", "Cart", new { id = item.MaGioHang, quantity = item.SoLuong - 1 })"
+                                                   class="btn btn-sm btn-outline-secondary @(item.SoLuong <= 1 ? "disabled" : "")">
+                                                    <i class="bi bi-dash"></i>
+                                                </a>
+                                                <span class="mx-3 fw-bold">@item.SoLuong</span>
+                                                <a href="@Url.Action("UpdateCart", "Cart", new { id = item.MaGioHang, quantity = item.SoLuong + 1 })"
+                                                   class="btn btn-sm btn-outline-secondary @(item.SoLuong >= item.SoLuongTon ? "disabled" : "")">
+                                                    <i class="bi bi-plus"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                        <td class="text-end fw-bold text-success">@string.Format("{0:N0}", item.ThanhTien) VNĐ</td>
+                                        <td class="text-center">
+                                            <a href="@Url.Action("RemoveFromCart", "Cart", new { id = item.MaGioHang })"
+                                               class="btn btn-sm btn-outline-danger"
+                                               onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này?')">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-2"></i> Tiếp tục mua sắm
+                            </a>
+                            <a href="@Url.Action("ClearCart", "Cart")" class="btn btn-outline-warning"
+                               onclick="return confirm('Bạn có chắc muốn xóa toàn bộ giỏ hàng?')">
+                                <i class="bi bi-trash me-2"></i>Xóa giỏ hàng
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white fw-bold">
+                        <i class="bi bi-receipt me-2"></i>Tóm tắt đơn hàng
+                    </div>
+                    <div class="card-body">
+                        @{
+                            var tongTienHang = Model.Sum(item => item.ThanhTien);
+                            var phiVanChuyen = tongTienHang >= 500000 ? 0 : 30000;
+                            var tongThanhToan = tongTienHang + phiVanChuyen;
+                        }
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tổng tiền hàng:</span>
+                            <span class="fw-bold">@string.Format("{0:N0}", tongTienHang) VNĐ</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Phí vận chuyển:</span>
+                            <span class="fw-bold">
+                                @if (phiVanChuyen == 0)
+                                {
+                                    <span class="text-success">Miễn phí</span>
+                                }
+                                else
+                                {
+                                    @(string.Format("{0:N0}", phiVanChuyen)) <text>VNĐ</text>
+                                }
+                            </span>
+                        </div>
+                        @if (tongTienHang < 500000)
+                        {
+                            <div class="alert alert-info small mb-3">
+                                <i class="bi bi-info-circle me-2"></i>
+                                Mua thêm @string.Format("{0:N0}", 500000 - tongTienHang) VNĐ để được miễn phí vận chuyển
+                            </div>
+                        }
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3 text-danger fs-5">
+                            <span class="fw-bold">TỔNG THANH TOÁN:</span>
+                            <span class="fw-bold">@string.Format("{0:N0}", tongThanhToan) VNĐ</span>
+                        </div>
+                        
+                        @if (Session["User"] != null)
+                        {
+                            <a href="@Url.Action("Checkout", "Cart")" class="btn btn-success w-100 btn-lg">
+                                <i class="bi bi-credit-card me-2"></i>Tiến hành Thanh toán
+                            </a>
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("Login", "User")" class="btn btn-warning w-100 btn-lg">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Đăng nhập để thanh toán
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

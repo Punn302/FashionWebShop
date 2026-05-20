@@ -1,0 +1,21 @@
+﻿@model List<Web_Shop.tblThuongHieu>
+
+<ul class="list-group list-group-flush">
+    @foreach (var item in Model)
+    {
+        <li class="list-group-item border-0 px-0 py-2">
+            <a href="@Url.Action("TimTheoThuongHieu","Home", new {id= item.MaThuongHieu})"
+               class="text-decoration-none text-dark fw-medium d-block py-1 px-2 rounded hover-primary">
+                @item.TenThuongHieu
+            </a>
+        </li>
+    }
+</ul>
+
+<style>
+    .hover-primary:hover {
+        color: #0056b3 !important;
+        background-color: #f8f9fa;
+        transition: all 0.3s ease;
+    }
+</style>

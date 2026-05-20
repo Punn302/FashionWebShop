@@ -1,0 +1,103 @@
+﻿@{
+    ViewBag.Title = "Dashboard Nhân viên";
+    Layout = "~/Views/Shared/_StaffLayout.cshtml";
+}
+
+<div class="p-6">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-gray-900">Tổng quan Công việc</h1>
+        <div class="text-sm text-gray-500">
+            @DateTime.Now.ToString("dddd, dd/MM/yyyy")
+        </div>
+    </div>
+
+    <!-- Thống kê nhanh -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <!-- Đơn hàng cần xử lý -->
+        <div class="bg-white rounded-lg shadow p-6 hover:shadow-md transition-shadow border-l-4 border-blue-500">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+                    <span class="material-symbols-outlined text-2xl">pending_actions</span>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-600">Đơn cần xử lý</p>
+                    <p class="text-2xl font-bold text-gray-900">@ViewBag.DonCanXuLy</p>
+                    <p class="text-xs text-gray-500 mt-1">Đóng gói & Giao hàng</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hỗ trợ chưa phản hồi -->
+        <div class="bg-white rounded-lg shadow p-6 hover:shadow-md transition-shadow border-l-4 border-red-500">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-red-100 text-red-600">
+                    <span class="material-symbols-outlined text-2xl">support_agent</span>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-600">Hỗ trợ chưa trả lời</p>
+                    <p class="text-2xl font-bold text-gray-900">@ViewBag.HoTroChuaTraLoi</p>
+                    <p class="text-xs text-gray-500 mt-1">Cần phản hồi ngay</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Đơn đã giao hôm nay -->
+        <div class="bg-white rounded-lg shadow p-6 hover:shadow-md transition-shadow border-l-4 border-green-500">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-green-100 text-green-600">
+                    <span class="material-symbols-outlined text-2xl">local_shipping</span>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-600">Đã giao hôm nay</p>
+                    <p class="text-2xl font-bold text-gray-900">@ViewBag.DonDaGiaoHomNay</p>
+                    <p class="text-xs text-gray-500 mt-1">Thành công</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tồn kho thấp -->
+        <div class="bg-white rounded-lg shadow p-6 hover:shadow-md transition-shadow border-l-4 border-yellow-500">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-yellow-100 text-yellow-600">
+                    <span class="material-symbols-outlined text-2xl">warning</span>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-600">Sản phẩm sắp hết</p>
+                    <p class="text-2xl font-bold text-gray-900">@ViewBag.SanPhamSapHet</p>
+                    <p class="text-xs text-gray-500 mt-1">Cần báo cáo</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hành động nhanh -->
+    <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">rocket_launch</span>
+            Hành động nhanh
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <a href="@Url.Action("DonHang", "Staff", new { status = "3" })"
+               class="bg-blue-50 text-blue-700 p-4 rounded-lg hover:bg-blue-100 transition-colors text-center">
+                <span class="material-symbols-outlined text-2xl mb-2">inventory_2</span>
+                <p class="text-sm font-medium">Đơn đóng gói</p>
+            </a>
+            <a href="@Url.Action("DonHang", "Staff", new { status = "4" })"
+               class="bg-purple-50 text-purple-700 p-4 rounded-lg hover:bg-purple-100 transition-colors text-center">
+                <span class="material-symbols-outlined text-2xl mb-2">local_shipping</span>
+                <p class="text-sm font-medium">Đơn đang giao</p>
+            </a>
+            <a href="@Url.Action("HoTro", "Staff", new { filterType = "chuaPhanHoi" })"
+               class="bg-red-50 text-red-700 p-4 rounded-lg hover:bg-red-100 transition-colors text-center">
+                <span class="material-symbols-outlined text-2xl mb-2">support_agent</span>
+                <p class="text-sm font-medium">Hỗ trợ mới</p>
+            </a>
+            <a href="@Url.Action("TonKho", "Staff")"
+               class="bg-yellow-50 text-yellow-700 p-4 rounded-lg hover:bg-yellow-100 transition-colors text-center">
+                <span class="material-symbols-outlined text-2xl mb-2">inventory</span>
+                <p class="text-sm font-medium">Kiểm kho</p>
+            </a>
+        </div>
+    </div>
+</div>

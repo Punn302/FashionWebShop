@@ -1,0 +1,129 @@
+﻿@model Web_Shop.Models.DashboardViewModel
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<div class="p-6">
+    <h1 class="text-2xl font-bold text-gray-900 mb-6">Tổng quan hệ thống</h1>
+
+    <!-- Thống kê nhanh -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-lg shadow p-6 hover:shadow-md transition-shadow">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+                    <span class="material-symbols-outlined text-2xl">inventory_2</span>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-600">Tổng sản phẩm</p>
+                    <p class="text-2xl font-bold text-gray-900">@Model.TotalProducts</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6 hover:shadow-md transition-shadow">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-green-100 text-green-600">
+                    <span class="material-symbols-outlined text-2xl">shopping_cart</span>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-600">Tổng đơn hàng</p>
+                    <p class="text-2xl font-bold text-gray-900">@Model.TotalOrders</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6 hover:shadow-md transition-shadow">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-purple-100 text-purple-600">
+                    <span class="material-symbols-outlined text-2xl">group</span>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-600">Khách hàng</p>
+                    <p class="text-2xl font-bold text-gray-900">@Model.TotalCustomers</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6 hover:shadow-md transition-shadow">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-yellow-100 text-yellow-600">
+                    <span class="material-symbols-outlined text-2xl">payments</span>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-600">Doanh thu thực</p>
+                    <p class="text-2xl font-bold text-gray-900">@string.Format("{0:N0}", Model.Revenue)₫</p>
+                    <p class="text-xs text-gray-500 mt-1">Đơn thành công & đã thanh toán</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thống kê chi tiết -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Đơn hàng theo trạng thái -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined text-blue-600">analytics</span>
+                Thống kê đơn hàng
+            </h2>
+            <div class="space-y-3">
+                @foreach (var item in Model.DonHangTheoTrangThai)
+                {
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-600">@item.TrangThai</span>
+                        <span class="text-sm font-semibold text-gray-900">@item.SoLuong đơn</span>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Sản phẩm tồn kho thấp -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined text-green-600">trending_up</span>
+                Sản phẩm tồn kho thấp
+            </h2>
+            <div class="space-y-3">
+                @foreach (var sp in Model.TonKhoThap)
+                {
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-600 truncate max-w-[200px]">@sp.TenSP</span>
+                        <span class="text-sm font-semibold @(sp.SoLuongTon <= 5 ? "text-red-600" : "text-yellow-600")">
+                            @sp.SoLuongTon sản phẩm
+                        </span>
+                    </div>
+                }
+                @if (!Model.TonKhoThap.Any())
+                {
+                    <p class="text-sm text-gray-500 text-center">Tất cả sản phẩm đều đủ tồn kho</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Hành động nhanh -->
+    <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">rocket_launch</span>
+            Hành động nhanh
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <a href="@Url.Action("ThemSanPham", "Admin")" class="bg-blue-50 text-blue-700 p-4 rounded-lg hover:bg-blue-100 transition-colors text-center">
+                <span class="material-symbols-outlined text-2xl mb-2">add</span>
+                <p class="text-sm font-medium">Thêm sản phẩm</p>
+            </a>
+            <a href="@Url.Action("DonHang", "Admin")" class="bg-green-50 text-green-700 p-4 rounded-lg hover:bg-green-100 transition-colors text-center">
+                <span class="material-symbols-outlined text-2xl mb-2">shopping_cart</span>
+                <p class="text-sm font-medium">Xem đơn hàng</p>
+            </a>
+            <a href="@Url.Action("SanPham", "Admin")" class="bg-purple-50 text-purple-700 p-4 rounded-lg hover:bg-purple-100 transition-colors text-center">
+                <span class="material-symbols-outlined text-2xl mb-2">inventory_2</span>
+                <p class="text-sm font-medium">Quản lý kho</p>
+            </a>
+            <a href="@Url.Action("TaiKhoan", "Admin")" class="bg-yellow-50 text-yellow-700 p-4 rounded-lg hover:bg-yellow-100 transition-colors text-center">
+                <span class="material-symbols-outlined text-2xl mb-2">group</span>
+                <p class="text-sm font-medium">Khách hàng</p>
+            </a>
+        </div>
+    </div>
+</div>

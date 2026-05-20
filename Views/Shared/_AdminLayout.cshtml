@@ -1,0 +1,246 @@
+﻿@using Web_Shop.Models
+<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Product Management List</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6467f2",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101122",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24
+        }
+
+            .material-symbols-outlined.fill {
+                font-variation-settings: 'FILL' 1;
+            }
+
+        .rotate-90 {
+            transform: rotate(90deg);
+        }
+
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+    <div class="relative flex h-auto min-h-screen w-full flex-col">
+        <div class="flex h-full w-full">
+            <!-- SideNavBar -->
+            <aside class="fixed top-0 left-0 flex h-full min-h-screen w-64 flex-col bg-[#101122] p-4 text-white">
+                <div class="flex flex-col gap-4">
+                    <div class="flex items-center gap-4 p-2 text-white">
+                        <span class="material-symbols-outlined text-3xl"> local_mall </span>
+                        <h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">404 STUDIO ADMIN</h2>
+                    </div>
+                    <div class="flex items-center gap-3 p-2">
+                        <div class="flex items-center justify-center bg-blue-500 text-white rounded-full size-10">
+                            <span class="material-symbols-outlined">person</span>
+                        </div>
+                        <div class="flex flex-col">
+                            @if (Session["Admin"] != null)
+                            {
+                                var admin = Session["Admin"] as tblNhanVien;
+                                <h1 class="text-base font-medium leading-normal">@admin.TenNV</h1>
+                                <p class="text-sm font-normal leading-normal text-gray-400">@admin.Email</p>
+                            }
+                            else
+                            {
+                                <h1 class="text-base font-medium leading-normal">Admin User</h1>
+                                <p class="text-sm font-normal leading-normal text-gray-400">admin@example.com</p>
+                            }
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2 mt-4">
+                        <!-- Dashboard -->
+                        <a href="@Url.Action("Index", "Admin")" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-primary/20 hover:text-white transition-colors duration-200">
+                            <span class="material-symbols-outlined text-2xl"> dashboard </span>
+                            <p class="text-sm font-medium leading-normal">Trang chính</p>
+                        </a>
+
+                        <!-- Orders -->
+                        <a href="@Url.Action("DonHang", "Admin")" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-primary/20 hover:text-white transition-colors duration-200">
+                            <span class="material-symbols-outlined text-2xl"> shopping_cart </span>
+                            <p class="text-sm font-medium leading-normal">Đơn hàng</p>
+                        </a>
+
+                        <!-- Products Dropdown -->
+                        <div class="flex flex-col">
+                            <div class="flex items-center justify-between px-3 py-2 rounded-lg text-gray-300 hover:bg-primary/20 hover:text-white transition-colors duration-200 cursor-pointer" id="products-dropdown">
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-2xl"> inventory_2 </span>
+                                    <p class="text-sm font-medium leading-normal">Sản phẩm</p>
+                                </div>
+                                <span class="material-symbols-outlined text-lg transition-all duration-200" id="dropdown-arrow"> expand_more </span>
+                            </div>
+
+                            <!-- Dropdown Menu -->
+                            <div class="mt-1 ml-8 flex flex-col gap-1 overflow-hidden transition-all duration-300" id="dropdown-menu" style="max-height: 0px;">
+                                <a href="@Url.Action("SanPham", "Admin")" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-primary/20 hover:text-white transition-colors duration-200">
+                                    <span class="material-symbols-outlined text-xl"> style </span>
+                                    <p class="text-sm font-medium leading-normal">Sản phẩm</p>
+                                </a>
+                                <a href="@Url.Action("DanhMuc", "Admin")" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-primary/20 hover:text-white transition-colors duration-200">
+                                    <span class="material-symbols-outlined text-xl"> category </span>
+                                    <p class="text-sm font-medium leading-normal">Danh mục</p>
+                                </a>
+                                <a href="@Url.Action("ThuongHieu", "Admin")" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-primary/20 hover:text-white transition-colors duration-200">
+                                    <span class="material-symbols-outlined text-xl"> branding_watermark </span>
+                                    <p class="text-sm font-medium leading-normal">Thương hiệu</p>
+                                </a>
+                                <a href="@Url.Action("HinhAnh", "Admin")" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-primary/20 hover:text-white transition-colors duration-200">
+                                    <span class="material-symbols-outlined text-xl"> photo_library </span>
+                                    <p class="text-sm font-medium leading-normal">Hình ảnh chi tiết</p>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Khuyến mãi -->
+                        <a href="@Url.Action("KhuyenMai", "Admin")"
+                           class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-primary/20 hover:text-white transition-colors duration-200">
+                            <span class="material-symbols-outlined text-2xl"> local_offer </span>
+                            <p class="text-sm font-medium leading-normal">Khuyến mãi</p>
+                        </a>
+
+                        <!-- Accounts Dropdown -->
+                        <div class="flex flex-col">
+                            <div class="flex items-center justify-between px-3 py-2 rounded-lg text-gray-300 hover:bg-primary/20 hover:text-white transition-colors duration-200 cursor-pointer" id="accounts-dropdown">
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-2xl"> group </span>
+                                    <p class="text-sm font-medium leading-normal">Tài khoản</p>
+                                </div>
+                                <span class="material-symbols-outlined text-lg transition-all duration-200" id="accounts-arrow"> expand_more </span>
+                            </div>
+
+                            <!-- Dropdown Menu -->
+                            <div class="mt-1 ml-8 flex flex-col gap-1 overflow-hidden transition-all duration-300" id="accounts-menu" style="max-height: 0px;">
+                                <a href="@Url.Action("TaiKhoan", "Admin")" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-primary/20 hover:text-white transition-colors duration-200">
+                                    <span class="material-symbols-outlined text-xl"> person </span>
+                                    <p class="text-sm font-medium leading-normal">Khách hàng</p>
+                                </a>
+                                <a href="@Url.Action("NhanVien", "Admin")" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-primary/20 hover:text-white transition-colors duration-200">
+                                    <span class="material-symbols-outlined text-xl"> badge </span>
+                                    <p class="text-sm font-medium leading-normal">Nhân viên</p>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Inventory Dropdown -->
+                        <div class="flex flex-col">
+                            <div class="flex items-center justify-between px-3 py-2 rounded-lg text-gray-300 hover:bg-primary/20 hover:text-white transition-colors duration-200 cursor-pointer" id="inventory-dropdown">
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-2xl"> inventory </span>
+                                    <p class="text-sm font-medium leading-normal">Tồn kho</p>
+                                </div>
+                                <span class="material-symbols-outlined text-lg transition-all duration-200" id="inventory-arrow"> expand_more </span>
+                            </div>
+
+                            <!-- Dropdown Menu -->
+                            <div class="mt-1 ml-8 flex flex-col gap-1 overflow-hidden transition-all duration-300" id="inventory-menu" style="max-height: 0px;">
+                                <a href="@Url.Action("TonKho", "Admin")" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-primary/20 hover:text-white transition-colors duration-200">
+                                    <span class="material-symbols-outlined text-xl"> inventory_2 </span>
+                                    <p class="text-sm font-medium leading-normal">Tồn kho tổng</p>
+                                </a>
+                                <a href="@Url.Action("Size", "Admin")" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-primary/20 hover:text-white transition-colors duration-200">
+                                    <span class="material-symbols-outlined text-xl"> straighten </span>
+                                    <p class="text-sm font-medium leading-normal">Quản lý Size</p>
+                                </a>
+                                <a href="@Url.Action("MauSac", "Admin")" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-primary/20 hover:text-white transition-colors duration-200">
+                                    <span class="material-symbols-outlined text-xl"> palette </span>
+                                    <p class="text-sm font-medium leading-normal">Quản lý Màu</p>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Báo cáo -->
+                        <a href="@Url.Action("QuanLyBaoCao", "Admin")" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-primary/20 hover:text-white transition-colors duration-200">
+                            <span class="material-symbols-outlined text-2xl"> assessment </span>
+                            <p class="text-sm font-medium leading-normal">Báo cáo</p>
+                        </a>
+
+                        <!-- Đăng xuất -->
+                        <a href="@Url.Action("Logout", "Admin")" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-red-500/20 hover:text-red-400 transition-colors duration-200 mt-4">
+                            <span class="material-symbols-outlined text-2xl">logout</span>
+                            <p class="text-sm font-medium leading-normal">Đăng xuất</p>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="ml-64 flex-1 p-6">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+    @RenderSection("scripts", required: false)
+    <script>
+        // Dropdown functionality
+        document.getElementById('products-dropdown').addEventListener('click', function () {
+            const dropdownMenu = document.getElementById('dropdown-menu');
+            const dropdownArrow = document.getElementById('dropdown-arrow');
+
+            if (dropdownMenu.style.maxHeight === '0px' || !dropdownMenu.style.maxHeight) {
+                dropdownMenu.style.maxHeight = dropdownMenu.scrollHeight + 'px';
+                dropdownArrow.style.transform = 'rotate(180deg)';
+            } else {
+                dropdownMenu.style.maxHeight = '0px';
+                dropdownArrow.style.transform = 'rotate(0deg)';
+            }
+        });
+        // Accounts dropdown functionality
+        document.getElementById('accounts-dropdown').addEventListener('click', function () {
+            const dropdownMenu = document.getElementById('accounts-menu');
+            const dropdownArrow = document.getElementById('accounts-arrow');
+
+            if (dropdownMenu.style.maxHeight === '0px' || !dropdownMenu.style.maxHeight) {
+                dropdownMenu.style.maxHeight = dropdownMenu.scrollHeight + 'px';
+                dropdownArrow.style.transform = 'rotate(180deg)';
+            } else {
+                dropdownMenu.style.maxHeight = '0px';
+                dropdownArrow.style.transform = 'rotate(0deg)';
+            }
+        });
+        // Inventory dropdown functionality
+        document.getElementById('inventory-dropdown').addEventListener('click', function () {
+            const dropdownMenu = document.getElementById('inventory-menu');
+            const dropdownArrow = document.getElementById('inventory-arrow');
+
+            if (dropdownMenu.style.maxHeight === '0px' || !dropdownMenu.style.maxHeight) {
+                dropdownMenu.style.maxHeight = dropdownMenu.scrollHeight + 'px';
+                dropdownArrow.style.transform = 'rotate(180deg)';
+            } else {
+                dropdownMenu.style.maxHeight = '0px';
+                dropdownArrow.style.transform = 'rotate(0deg)';
+            }
+        });
+    </script>
+</body>
+</html>

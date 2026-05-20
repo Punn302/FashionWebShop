@@ -1,0 +1,544 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title 404 STUDIO</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        .filter-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .filter-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 15px;
+        }
+
+        .pagination .page-link {
+            border-radius: 8px;
+            margin: 0 3px;
+            border: none;
+        }
+
+        .pagination .page-item.active .page-link {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+
+        .gradient-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-bottom: 3px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gradient-footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-top: 3px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-links a {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+            .footer-links a:hover {
+                transform: translateX(5px);
+                color: #fff !important;
+            }
+
+            .footer-links a::before {
+                content: "▸";
+                position: absolute;
+                left: -15px;
+                opacity: 0;
+                transition: all 0.3s ease;
+            }
+
+            .footer-links a:hover::before {
+                opacity: 1;
+                left: -10px;
+            }
+
+        .social-icons a {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+            .social-icons a:hover {
+                transform: translateY(-3px);
+                background: rgba(255, 255, 255, 0.2);
+                border-color: rgba(255, 255, 255, 0.5);
+            }
+        .navbar-nav .nav-link {
+            transition: all 0.3s ease;
+        }
+
+            .navbar-nav .nav-link:hover {
+                transform: translateY(-2px);
+            }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+
+        .dropdown-item {
+            transition: all 0.3s ease;
+        }
+
+            .dropdown-item:hover {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                transform: translateX(5px);
+            }
+        .badge {
+            font-size: 0.7rem;
+            padding: 0.25em 0.4em;
+        }
+        .cart-badge {
+            font-size: 0.65rem;
+            padding: 0.3em 0.5em;
+            min-width: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @@keyframes pulse {
+            0% {
+                transform: translateY(0) translateX(-50%) scale(1);
+            }
+
+            50% {
+                transform: translateY(0) translateX(-50%) scale(1.05);
+            }
+
+            100% {
+                transform: translateY(0) translateX(-50%) scale(1);
+            }
+        }
+        /* Sticky Header */
+        .gradient-header {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            transition: all 0.3s ease;
+        }
+
+            /* Header scroll effect */
+            .gradient-header.scrolled {
+                background: rgba(102, 126, 234, 0.95) !important;
+                backdrop-filter: blur(10px);
+                box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            }
+
+        /* Điều chỉnh banner để không bị header che */
+        .home-banner {
+            margin-top: -76px; /* Bù trừ chiều cao header */
+            padding-top: 76px; /* Đẩy nội dung xuống dưới header */
+        }
+        .filter-btn:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark gradient-header">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-white" href="@Url.Action("_TrangChu","Home")">
+                <i class="bi bi-flower1 me-2"></i>404 Studio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Menu chính bên trái -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link " aria-current="page" href="@Url.Action("_TrangChu","Home")">
+                                Trang chủ
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="@Url.Action("Index","Home")">
+                                Sản phẩm
+                            </a>
+                        </li>
+                    </ul>
+                </ul>
+
+                <!-- Phần bên phải: User và Giỏ hàng -->
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    @if (Session["User"] == null)
+                    {
+                        <!-- Khi chưa đăng nhập -->
+                        <li class="nav-item">
+                            <a class="nav-link " href="@Url.Action("Login","User")">
+                                <i class="bi bi-box-arrow-in-right me-1"></i>Đăng nhập
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="@Url.Action("Register","User")">
+                                <i class="bi bi-person-plus me-1"></i>Đăng ký
+                            </a>
+                        </li>
+                    }
+                    else
+                    {
+                        <!-- Khi đã đăng nhập -->
+                        var user = Session["User"] as Web_Shop.tblKhachHang;
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle me-1"></i>@user.TenKH
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" href="@Url.Action("TaiKhoan", "User")"><i class="bi bi-person me-2"></i>Tài khoản</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("DonHang", "User")"><i class="bi bi-bag me-2"></i>Đơn hàng</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="@Url.Action("Logout","User")"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link position-relative" href="@Url.Action("Index","Cart")">
+                                <i class="bi bi-cart3"></i> Giỏ hàng
+                                @if (ViewBag.CartCount > 0)
+                                {
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-badge">
+                                        @ViewBag.CartCount
+                                    </span>
+                                }
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link position-relative" href="@Url.Action("HoTro", "Home")">
+                                Hỗ trợ
+                                @{
+                                    var currentUser = Session["User"] as Web_Shop.tblKhachHang;
+                                    if (currentUser != null)
+                                    {
+                                        var data = new Web_Shop.QL_ThoiTrangEntities();
+                                        var coPhanHoi = data.tblTinNhanHoTro
+                                            .Any(x => x.MaKH == currentUser.MaKH && x.NguoiGui == "NV");
+
+                                        if (coPhanHoi)
+                                        {
+                                            <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle">
+                                                <span class="visually-hidden">Có phản hồi mới</span>
+                                            </span>
+                                        }
+                                    }
+                                }
+                            </a>
+                        </li>
+
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+    @{
+        var isHomePage = ViewContext.RouteData.Values["action"].ToString() == "_TrangChu";
+        var isCartPage = ViewContext.RouteData.Values["controller"].ToString() == "Cart" &&
+                         ViewContext.RouteData.Values["action"].ToString() == "Index";
+        var showFilterAndSidebar = !isHomePage && !isCartPage;
+    }
+
+    @if (!isHomePage && !isCartPage)
+    {
+        <!-- Thanh bộ lọc hiện đại -->
+        <div class="filter-section py-3 shadow-sm">
+            <div class="container">
+                <div class="filter-card p-4">
+                    @using (Html.BeginForm("Index", "Home", FormMethod.Get, new { @class = "row g-3 align-items-end" }))
+                    {
+                        <!-- Tìm kiếm theo tên -->
+                        <div class="col-md-2">
+                            <label class="form-label fw-bold small mb-1 text-dark">Tìm kiếm</label>
+                            <input type="text" class="form-control form-control-sm" name="keyword"
+                                   value="@ViewBag.Keyword" placeholder="Tên sản phẩm...">
+                        </div>
+
+                        <!-- Danh mục -->
+                        <div class="col-md-2">
+                            <label class="form-label fw-bold small mb-1 text-dark">Danh mục</label>
+                            <select class="form-select form-select-sm" name="loai">
+                                <option value="">Tất cả</option>
+                                @if (ViewBag.LoaiSP != null)
+                                {
+                                    foreach (var item in ViewBag.LoaiSP as SelectList)
+                                    {
+                                        <option value="@item.Value" selected="@(ViewBag.SelectedLoai?.ToString() == item.Value)">@item.Text</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <!-- Thương hiệu -->
+                        <div class="col-md-2">
+                            <label class="form-label fw-bold small mb-1 text-dark">Thương hiệu</label>
+                            <select class="form-select form-select-sm" name="thuonghieu">
+                                <option value="">Tất cả</option>
+                                @if (ViewBag.ThuongHieu != null)
+                                {
+                                    foreach (var item in ViewBag.ThuongHieu as SelectList)
+                                    {
+                                        <option value="@item.Value" selected="@(ViewBag.SelectedThuongHieu?.ToString() == item.Value)">@item.Text</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <!-- Khoảng giá -->
+                        <div class="col-md-2">
+                            <label class="form-label fw-bold small mb-1 text-dark">Khoảng giá</label>
+                            <select class="form-select form-select-sm" name="price">
+                                <option value="">Tất cả</option>
+                                <option value="0" selected="@(ViewBag.SelectedPrice?.ToString() == "0")">0 - 60,000đ</option>
+                                <option value="1" selected="@(ViewBag.SelectedPrice?.ToString() == "1")">60,000 - 120,000đ</option>
+                                <option value="2" selected="@(ViewBag.SelectedPrice?.ToString() == "2")">Trên 120,000đ</option>
+                            </select>
+                        </div>
+
+                        <!-- Sắp xếp -->
+                        <div class="col-md-2">
+                            <label class="form-label fw-bold small mb-1 text-dark">Sắp xếp</label>
+                            <select class="form-select form-select-sm" name="sort">
+                                <option value="">Mặc định</option>
+                                <option value="1" selected="@(ViewBag.SelectedSort == "1")">Giá tăng dần</option>
+                                <option value="2" selected="@(ViewBag.SelectedSort == "2")">Giá giảm dần</option>
+                                <option value="3" selected="@(ViewBag.SelectedSort == "3")">Tên A-Z</option>
+                            </select>
+                        </div>
+
+                        <!-- Nút tìm kiếm -->
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-sm w-100 text-white filter-btn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+                                <i class="bi bi-search me-1"></i> Lọc
+                            </button>
+                            <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-sm w-100 mt-1">
+                                <i class="bi bi-arrow-clockwise me-1"></i> Reset
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Main Layout -->
+    <div class="container mt-4">
+        <div class="row">
+            @if (showFilterAndSidebar)
+            {
+                <!-- Menu trái -->
+                <aside class="col-md-3 col-lg-2 mb-4">
+                    <!-- Danh mục -->
+                    <div class="card border-0 mb-4">
+                        <div class="card-header border-0 py-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <h6 class="fw-bold mb-0 text-white">DANH MỤC</h6>
+                        </div>
+                        <div class="card-body p-0">
+                            @Html.Action("_DanhMuc", "Home")
+                        </div>
+                    </div>
+
+                    <!-- Thương hiệu -->
+                    <div class="card border-0">
+                        <div class="card-header border-0 py-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <h6 class="fw-bold mb-0 text-white">THƯƠNG HIỆU</h6>
+                        </div>
+                        <div class="card-body p-0">
+                            @Html.Action("_ThuongHieu", "Home")
+                        </div>
+                    </div>
+                </aside>
+            }
+
+            <!-- Nội dung chính -->
+            <main class="@(showFilterAndSidebar ? "col-md-9 col-lg-10" : "col-12")">
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        @ViewBag.Error
+                    </div>
+                }
+
+                <!-- Thông tin kết quả -->
+                @if (showFilterAndSidebar && ViewBag.TotalItems > 0)
+                {
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <p class="text-muted mb-0">
+                            Hiển thị <strong>@ViewBag.TotalItems</strong> sản phẩm
+                            @if (!string.IsNullOrEmpty(ViewBag.Keyword))
+                            {
+                                <span>cho từ khóa "<strong>@ViewBag.Keyword</strong>"</span>
+                            }
+                        </p>
+                    </div>
+                }
+
+                @RenderBody()
+
+                <!-- Phân trang -->
+                @if (showFilterAndSidebar && ViewBag.TotalPages > 1)
+                {
+                    <nav aria-label="Page navigation" class="mt-4">
+                        <ul class="pagination justify-content-center">
+                            <!-- Previous -->
+                            <li class="page-item @(ViewBag.CurrentPage == 1 ? "disabled" : "")">
+                                <a class="page-link" href="@Url.Action("Index", new {
+                                keyword = ViewBag.Keyword,
+                                loai = ViewBag.SelectedLoai,
+                                thuonghieu = ViewBag.SelectedThuongHieu,
+                                price = ViewBag.SelectedPrice,
+                                sort = ViewBag.SelectedSort,
+                                page = ViewBag.CurrentPage - 1
+                            })">
+                                    <i class="bi bi-chevron-left"></i>
+                                </a>
+                            </li>
+
+                            <!-- Page numbers -->
+                            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                            {
+                                <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                                    <a class="page-link" href="@Url.Action("Index", new {
+                                    keyword = ViewBag.Keyword,
+                                    loai = ViewBag.SelectedLoai,
+                                    thuonghieu = ViewBag.SelectedThuongHieu,
+                                    price = ViewBag.SelectedPrice,
+                                    sort = ViewBag.SelectedSort,
+                                    page = i
+                                })">@i</a>
+                            </li>
+                        }
+
+                            <!-- Next -->
+                            <li class="page-item @(ViewBag.CurrentPage == ViewBag.TotalPages ? "disabled" : "")">
+                                <a class="page-link" href="@Url.Action("Index", new {
+                                keyword = ViewBag.Keyword,
+                                loai = ViewBag.SelectedLoai,
+                                thuonghieu = ViewBag.SelectedThuongHieu,
+                                price = ViewBag.SelectedPrice,
+                                sort = ViewBag.SelectedSort,
+                                page = ViewBag.CurrentPage + 1
+                            })">
+                                    <i class="bi bi-chevron-right"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                }
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="gradient-footer text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <!-- Giới thiệu -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-flower1 fs-3 me-2"></i>
+                        <h4 class="fw-bold mb-0">404 Studio</h4>
+                    </div>
+                    <p class="mb-4 opacity-75">
+                        Chúng tôi mang đến những sản phẩm thời trang chất lượng cao,
+                        phong cách hiện đại và giá cả hợp lý. Cam kết mang đến trải nghiệm
+                        mua sắm tuyệt vời nhất cho khách hàng.
+                    </p>
+                    <div class="social-icons d-flex gap-2">
+                        <a href="#" class="btn btn-outline-light btn-sm rounded-circle">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-sm rounded-circle">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-sm rounded-circle">
+                            <i class="bi bi-tiktok"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-sm rounded-circle">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Liên kết nhanh -->
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="fw-bold mb-3">Liên kết</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="@Url.Action("Index","Home")" class="text-white text-decoration-none opacity-75">Trang chủ</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none opacity-75">Sản phẩm</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none opacity-75">Khuyến mãi</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none opacity-75">Bộ sưu tập</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none opacity-75">Tin tức</a></li>
+                    </ul>
+                </div>
+
+                <!-- Hỗ trợ -->
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="fw-bold mb-3">Hỗ trợ</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none opacity-75">Trung tâm hỗ trợ</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none opacity-75">Hướng dẫn mua hàng</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none opacity-75">Chính sách bảo mật</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none opacity-75">Điều khoản sử dụng</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none opacity-75">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Liên hệ -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="fw-bold mb-3">Liên hệ</h5>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-geo-alt me-3"></i>
+                        <span class="opacity-75">123 Đường Thời Trang, Quận 1, TP.HCM</span>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-telephone me-3"></i>
+                        <span class="opacity-75">0909 123 456</span>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-envelope me-3"></i>
+                        <span class="opacity-75">contact@404studio.com</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-clock me-3"></i>
+                        <span class="opacity-75">Mở cửa: 8:00 - 22:00 hàng ngày</span>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4 border-light opacity-25">
+
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <small class="opacity-75">&copy; 2025 404 Studio. All rights reserved.</small>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <small class="opacity-75">
+                        Designed with <i class="bi bi-heart-fill text-danger"></i> for fashion lovers
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

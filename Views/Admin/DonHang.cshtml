@@ -1,0 +1,236 @@
+﻿@model List<Web_Shop.Models.AdminDonHangViewModel>
+@{
+    ViewBag.Title = "Quản lý đơn hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-gray-900">Quản lý Đơn hàng</h1>
+    </div>
+
+    <!-- Thanh tìm kiếm và bộ lọc -->
+    <div class="bg-white rounded-lg shadow p-4 mb-6">
+        @using (Html.BeginForm("DonHang", "Admin", FormMethod.Get))
+        {
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Tìm kiếm</label>
+                    <input type="text" name="searchString" value="@ViewBag.SearchString"
+                           placeholder="Mã đơn hoặc tên KH..."
+                           class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Trạng thái</label>
+                    <select name="status" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                        <option value="">Tất cả trạng thái</option>
+                        @foreach (var tt in ViewBag.TinhTrangList)
+                        {
+                            <option value="@tt.ID" @(ViewBag.Status == tt.ID.ToString() ? "selected" : "")>@tt.TinhTrangHoaDon</option>
+                        }
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <button type="submit" class="w-full bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-dark transition-colors flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-lg">search</span>
+                        Tìm kiếm
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Bảng đơn hàng -->
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">receipt</span>
+                                Mã đơn hàng
+                            </div>
+                        </th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">person</span>
+                                Khách hàng
+                            </div>
+                        </th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">calendar_today</span>
+                                Ngày đặt
+                            </div>
+                        </th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">payments</span>
+                                Tổng tiền
+                            </div>
+                        </th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">payments</span>
+                                Thanh toán
+                            </div>
+                        </th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">status</span>
+                                Trạng thái
+                            </div>
+                        </th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">settings</span>
+                                Thao tác
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    @foreach (var dh in Model)
+                    {
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-semibold text-gray-900">#@dh.MaHD</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">@dh.TenKH</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">@dh.NgayLap.ToString("dd/MM/yyyy HH:mm")</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-semibold text-gray-900">@string.Format("{0:N0}", dh.TongTien)₫</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <form action="@Url.Action("CapNhatThanhToan", "Admin")" method="post" class="flex items-center gap-2">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="maHD" value="@dh.MaHD" />
+
+                                    @if (dh.DaThanhToan)
+                                    {
+                                        <button type="submit" name="daThanhToan" value="false"
+                                                class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800 hover:bg-green-200 transition-colors cursor-pointer">
+                                            Đã thanh toán
+                                        </button>
+                                    }
+                                    else if (dh.MaPTTT == 1)
+                                    {
+                                        <button type="submit" name="daThanhToan" value="true"
+                                                class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800 hover:bg-yellow-200 transition-colors cursor-pointer"
+                                                onclick="return confirm('Xác nhận đơn hàng tiền mặt #@dh.MaHD đã được thanh toán?')">
+                                            Chờ thanh toán (Tiền mặt)
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" name="daThanhToan" value="true"
+                                                class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800 hover:bg-blue-200 transition-colors cursor-pointer">
+                                            Chưa thanh toán (@dh.TenPhuongThuc)
+                                        </button>
+                                    }
+                                </form>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <form action="@Url.Action("CapNhatTrangThai", "Admin")" method="post" class="flex items-center gap-2">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="maHD" value="@dh.MaHD" />
+                                    <select name="tinhTrangId" onchange="this.form.submit()"
+                                            class="text-sm border rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-primary
+                                                @(dh.TinhTrangId == 1 ? "bg-blue-100 text-blue-800" :
+                                                  dh.TinhTrangId == 2 ? "bg-green-100 text-green-800" :
+                                                  dh.TinhTrangId == 3 ? "bg-yellow-100 text-yellow-800" :
+                                                  dh.TinhTrangId == 4 ? "bg-purple-100 text-purple-800" :
+                                                  dh.TinhTrangId == 5 ? "bg-green-100 text-green-800" :
+                                                  "bg-red-100 text-red-800")">
+                                        @foreach (var tt in ViewBag.TinhTrangList)
+                                        {
+                                            <option value="@tt.ID" @(dh.TinhTrangId == tt.ID ? "selected" : "")>@tt.TinhTrangHoaDon</option>
+                                        }
+                                    </select>
+                                </form>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                <div class="flex items-center gap-3">
+                                    <a href="@Url.Action("ChiTietDonHang", "Admin", new { id = dh.MaHD })"
+                                       class="text-primary hover:text-primary-dark flex items-center gap-1 transition-colors">
+                                        <span class="material-symbols-outlined text-lg">visibility</span>
+                                        Chi tiết
+                                    </a>
+
+                                    <!-- Nút hủy đơn -->
+                                    @if (dh.TinhTrangId != 6 && dh.TinhTrangId != 5 && dh.TinhTrangId != 4) //Không hiển thị nếu đã hủy/đã giao/hoàn thành
+                                    {
+                                    <form action="@Url.Action("HuyDonHang", "Admin")" method="post" class="inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="maHD" value="@dh.MaHD" />
+                                        <button type="submit"
+                                                class="text-red-600 hover:text-red-900 flex items-center gap-1 transition-colors"
+                                                onclick="return confirm('Bạn có chắc chắn muốn hủy đơn hàng #@dh.MaHD?')">
+                                            <span class="material-symbols-outlined text-lg">cancel</span>
+                                            Hủy
+                                        </button>
+                                    </form>
+                                    }
+                                    @if (dh.TinhTrangId == 6)
+                                    {
+                                        <span class="text-gray-500 flex items-center gap-1 cursor-not-allowed">
+                                            <span class="material-symbols-outlined text-lg">block</span>
+                                            Đã hủy
+                                        </span>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Phân trang -->
+    @if (ViewBag.TotalPages > 1)
+    {
+        <div class="bg-white px-4 py-3 flex items-center justify-between border-t border-gray-200 sm:px-6 mt-4 rounded-lg">
+            <div class="flex-1 flex justify-between items-center">
+                <div>
+                    <p class="text-sm text-gray-700">
+                        Hiển thị <span class="font-medium">@ViewBag.StartItem</span> đến <span class="font-medium">@ViewBag.EndItem</span>
+                        của <span class="font-medium">@ViewBag.TotalItems</span> kết quả
+                    </p>
+                </div>
+                <div>
+                    <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px">
+                        @if (ViewBag.CurrentPage > 1)
+                        {
+                            <a href="@Url.Action("DonHang", new { page = ViewBag.CurrentPage - 1, searchString = ViewBag.SearchString, status = ViewBag.Status })"
+                               class="relative inline-flex items-center px-3 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                ‹
+                            </a>
+                        }
+
+                        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                        {
+                            <a href="@Url.Action("DonHang", new { page = i, searchString = ViewBag.SearchString, status = ViewBag.Status })"
+                               class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium @(i == ViewBag.CurrentPage ? "text-primary bg-primary/10" : "text-gray-700 hover:bg-gray-50")">
+                                @i
+                            </a>
+                        }
+
+                        @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                        {
+                            <a href="@Url.Action("DonHang", new { page = ViewBag.CurrentPage + 1, searchString = ViewBag.SearchString, status = ViewBag.Status })"
+                               class="relative inline-flex items-center px-3 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                ›
+                            </a>
+                        }
+                    </nav>
+                </div>
+            </div>
+        </div>
+    }
+</div>

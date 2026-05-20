@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="2893bb2bb06a46fd8dc6d7cc7473581d" Name="Diagram1">
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.sysdiagram" Width="1.5" PointX="5.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.tblChiTietHoaDon" Width="1.5" PointX="5.25" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.tblDanhGia" Width="1.5" PointX="8.25" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.tblGioHang" Width="1.5" PointX="5.25" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.tblHinhAnh" Width="1.5" PointX="5.25" PointY="20.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.tblHoaDon" Width="1.5" PointX="3" PointY="23.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.tblKhachHang" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.tblKhuyenMai" Width="1.5" PointX="0.75" PointY="8.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.tblLoaiSP" Width="1.5" PointX="0.75" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.tblLyDoHuy" Width="1.5" PointX="0.75" PointY="20.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.tblMauSac" Width="1.5" PointX="3" PointY="13.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.tblNhanVien" Width="1.5" PointX="0.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.tblPhuongThucThanhToan" Width="1.5" PointX="0.75" PointY="33.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.tblSanPham" Width="1.5" PointX="3" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.tblSize" Width="1.5" PointX="3" PointY="16.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.tblThuongHieu" Width="1.5" PointX="0.75" PointY="12.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.tblTinhTrang" Width="1.5" PointX="0.75" PointY="35.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.tblTinNhanHoTro" Width="1.5" PointX="8.25" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.tblTonKho" Width="1.5" PointX="5.25" PointY="12.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_ThoiTrangModel.tblVaiTro" Width="1.5" PointX="1.5" PointY="29.625" IsExpanded="true" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblChiTie__MaMau__08B54D69" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblChiTie__MaSiz__07C12930" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblChiTiet__MaHD__05D8E0BE" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblChiTiet__MaSP__06CD04F7" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblDanhGia__MaKH__14270015" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblDanhGia__MaSP__1332DBDC" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblGioHan__MaMau__0E6E26BF" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblGioHan__MaSiz__0D7A0286" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblGioHang__MaKH__0B91BA14" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblGioHang__MaSP__0C85DE4D" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblHinhAnh__MaSP__6E01572D" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblHoaDon__MaKH__7C4F7684" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblHoaDon__MaLyD__2B0A656D" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblHoaDon__MaNV__7D439ABD" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblHoaDon__MaPTT__7E37BEF6" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblHoaDon__TinhT__00200768" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblTinNhan__MaKH__19DFD96B" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblSanPham__MaKM__693CA210" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblSanPha__MaLoa__6754599E" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblTonKho__MaMau__73BA3083" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblNhanVi__VaiTr__628FA481" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblTinNhan__MaNV__1AD3FDA4" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblSanPha__MaThu__68487DD7" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblTonKho__MaSP__71D1E811" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_ThoiTrangModel.FK__tblTonKho__MaSiz__72C60C4A" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

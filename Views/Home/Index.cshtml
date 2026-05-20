@@ -1,0 +1,534 @@
+﻿@model List<Web_Shop.tblSanPham>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var danhGiaDict = ViewBag.DanhGiaDict as Dictionary<int, dynamic>;
+}
+
+<div class="row g-4">
+    @foreach (var item in Model)
+    {
+        // Kiểm tra khuyến mãi
+        decimal giaHienThi = item.GiaBan;
+        decimal giaGoc = item.GiaGoc ?? item.GiaBan;
+        decimal? phanTramGiam = null;
+        bool coKhuyenMai = false;
+        DateTime now = DateTime.Now;
+
+        if (item.tblKhuyenMai != null &&
+            item.tblKhuyenMai.TrangThai == true &&
+            item.tblKhuyenMai.NgayBatDau <= now &&
+            item.tblKhuyenMai.NgayKetThuc >= now &&
+            item.tblKhuyenMai.PhanTramGiam.HasValue)
+        {
+            phanTramGiam = item.tblKhuyenMai.PhanTramGiam.Value;
+            if (phanTramGiam > 0)
+            {
+                coKhuyenMai = true;
+                giaHienThi = giaGoc * (1 - phanTramGiam.Value / 100);
+            }
+        }
+
+        // Lấy thông tin đánh giá (chỉ 1 lần)
+        double diemTB = 0;
+        int soLuongDanhGia = 0;
+        if (danhGiaDict != null && danhGiaDict.ContainsKey(item.MaSP))
+        {
+            var danhGiaInfo = danhGiaDict[item.MaSP];
+            diemTB = danhGiaInfo.DiemTrungBinh;
+            soLuongDanhGia = danhGiaInfo.SoLuong;
+        }
+
+        <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+            <div class="card product-card h-100 border-0 shadow-sm">
+                <div class="card-img-container position-relative overflow-hidden">
+                    <img src="@Url.Content("~/Content/Images/SanPham/" + item.AnhDaiDien)"
+                         class="card-img-top product-image"
+                         alt="@item.TenSP"
+                         loading="lazy"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/300x300/f8f9fa/6c757d?text=No+Image'">
+
+                    <!-- Badge giảm giá -->
+                    @if (coKhuyenMai && phanTramGiam.HasValue && phanTramGiam > 0)
+                    {
+                        <span class="position-absolute top-0 start-0 bg-danger text-white px-2 py-1 m-2 rounded-pill discount-badge">
+                            -@phanTramGiam.Value.ToString("0")%
+                        </span>
+                    }
+
+                    <!-- Quick actions -->
+                    <div class="product-actions position-absolute top-0 end-0 p-2">
+                        <button class="btn btn-light btn-sm rounded-circle heart-btn"
+                                title="Thêm vào yêu thích">
+                            <i class="bi bi-heart"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-body d-flex flex-column p-3">
+                    <h6 class="card-title fw-bold text-dark mb-2 product-title"
+                        title="@item.TenSP">
+                        @item.TenSP
+                    </h6>
+
+                    <!-- Hiển thị đánh giá sao -->
+                    @*<div class="rating-section mb-2">
+                        <div class="d-flex align-items-center">
+                            @if (soLuongDanhGia > 0)
+                            {
+                                <div class="d-flex align-items-center">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        if (i <= Math.Floor(diemTB))
+                                        {
+                                            <i class="bi bi-star-fill text-warning me-1" style="font-size: 14px;"></i>
+                                        }
+                                        else if (i == Math.Ceiling(diemTB) && diemTB % 1 >= 0.5)
+                                        {
+                                            <i class="bi bi-star-half text-warning me-1" style="font-size: 14px;"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="bi bi-star text-warning me-1" style="font-size: 14px;"></i>
+                                        }
+                                    }
+                                    <span class="text-muted small ms-1">(@soLuongDanhGia)</span>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="d-flex align-items-center">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <i class="bi bi-star text-muted me-1" style="font-size: 14px;"></i>
+                                    }
+                                    <span class="text-muted small ms-1">(0)</span>
+                                </div>
+                            }
+                        </div>
+                    </div>*@
+
+                    <!-- Price -->
+                    <div class="price-section mb-3">
+                        @if (coKhuyenMai && phanTramGiam.HasValue && phanTramGiam > 0)
+                        {
+                            <div class="d-flex align-items-center flex-wrap gap-2">
+                                <span class="text-danger fw-bold fs-5">@string.Format("{0:N0}", giaHienThi) VNĐ</span>
+                                <span class="text-muted text-decoration-line-through small">@string.Format("{0:N0}", giaGoc) VNĐ</span>
+                            </div>
+                        }
+                        else
+                        {
+                            <span class="text-primary fw-bold fs-5">@string.Format("{0:N0}", giaHienThi) VNĐ</span>
+                        }
+                    </div>
+
+                    <!-- Stock status -->
+                    <div class="stock-status mb-3">
+                        @if (item.TrangThai == true && item.SoLuongTon > 0)
+                        {
+                            <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle">
+                                <i class="bi bi-check-circle me-1"></i>Còn hàng
+                            </span>
+                        }
+                        else if (item.TrangThai == true && item.SoLuongTon <= 0)
+                        {
+                            <span class="badge bg-warning bg-opacity-10 text-warning border border-warning-subtle">
+                                <i class="bi bi-exclamation-circle me-1"></i>Tạm hết
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger bg-opacity-10 text-danger border border-danger-subtle">
+                                <i class="bi bi-x-circle me-1"></i>Ngừng bán
+                            </span>
+                        }
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="mt-auto">
+                        <div class="d-grid gap-2">
+                            <a href="@Url.Action("Detail","Home", new {id = item.MaSP})"
+                               class="btn btn-primary btn-hover py-2" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                <i class="bi bi-eye me-2"></i>Xem chi tiết
+                            </a>
+                            @if (item.SoLuongTon > 0)
+                            {
+                                if (Session["User"] != null)
+                                {
+                                    <a href="@Url.Action("AddToCart", "Cart", new { id = item.MaSP })"
+                                       class="btn btn-outline-primary btn-sm add-to-cart-btn py-2 ">
+                                        <i class="bi bi-cart-plus me-2"></i>Thêm giỏ hàng
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a href="@Url.Action("Login", "User")"
+                                       class="btn btn-outline-primary btn-sm add-to-cart-btn py-2"
+                                       title="Đăng nhập để thêm vào giỏ hàng" >
+                                        <i class="bi bi-cart-plus me-2"></i>Thêm giỏ hàng
+                                    </a>
+                                }
+                            }
+                            else
+                            {
+                                <button class="btn btn-outline-secondary btn-sm py-2" disabled title="Sản phẩm đã hết hàng">
+                                    <i class="bi bi-cart-x me-2"></i>Hết hàng
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+
+
+<style>
+    /* Product card styling */
+    .product-card {
+        transition: all 0.3s ease;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #e9ecef;
+    }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1) !important;
+            border-color: #dee2e6;
+        }
+
+    /* Image container */
+    .card-img-container {
+        height: 220px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        position: relative;
+    }
+
+    .product-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-image {
+        transform: scale(1.08);
+    }
+
+    /* Discount badge */
+    .discount-badge {
+        font-size: 0.75rem;
+        font-weight: 600;
+        z-index: 10;
+        box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+        animation: pulse 1.5s infinite;
+    }
+
+    @@keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.05);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    /* Product actions */
+    .product-actions {
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+        z-index: 10;
+    }
+
+    .product-card:hover .product-actions {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .heart-btn {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+        .heart-btn:hover {
+            background-color: #dc3545 !important;
+            color: white !important;
+            transform: scale(1.1);
+        }
+
+    /* Product title */
+    .product-title {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: 48px;
+        font-size: 0.95rem;
+    }
+
+    /* Price styling */
+    .price-section .fs-5 {
+        font-size: 1.1rem !important;
+    }
+
+    /* Rating stars */
+    .rating-section .bi-star-fill,
+    .rating-section .bi-star-half,
+    .rating-section .bi-star {
+        font-size: 13px;
+    }
+
+    /* Responsive */
+    @@media (max-width: 1200px) {
+        .product-title {
+            font-size: 0.9rem;
+            min-height: 44px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .card-img-container {
+            height: 200px;
+        }
+
+        .product-actions {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-title {
+            font-size: 0.85rem;
+            min-height: 40px;
+        }
+
+        .price-section .fs-5 {
+            font-size: 1rem !important;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .card-img-container {
+            height: 180px;
+        }
+
+        .product-title {
+            font-size: 0.8rem;
+            min-height: 36px;
+        }
+    }
+</style>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            // Xử lý nút yêu thích
+            $('.heart-btn').click(function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                var $btn = $(this);
+                var $icon = $btn.find('i');
+
+                if ($icon.hasClass('bi-heart')) {
+                    $icon.removeClass('bi-heart').addClass('bi-heart-fill text-danger');
+                    $btn.addClass('active');
+                    showToast('Đã thêm vào yêu thích!');
+                } else {
+                    $icon.removeClass('bi-heart-fill text-danger').addClass('bi-heart');
+                    $btn.removeClass('active');
+                    showToast('Đã xóa khỏi yêu thích!');
+                }
+            });
+
+           // Xử lý thêm vào giỏ hàng (không chuyển trang ngay)
+$('.add-to-cart-btn').click(function (e) {
+    e.preventDefault();
+
+    var $btn = $(this);
+    var href = $btn.attr('href');
+
+    // Kiểm tra nếu URL là trang đăng nhập (user chưa đăng nhập)
+    if (href.includes('/User/Login') || href.includes('/User/Register')) {
+        // Chuyển đến trang đăng nhập ngay
+        window.location.href = href;
+        return;
+    }
+
+    var originalText = $btn.html();
+    var originalClass = $btn.attr('class');
+
+    // Hiệu ứng loading
+    $btn.html('<span class="spinner-border spinner-border-sm me-2"></span>Đang thêm...');
+    $btn.prop('disabled', true);
+
+    // Gửi request AJAX
+    $.ajax({
+        url: href,
+        type: 'GET',
+        success: function (response) {
+            // Cập nhật số lượng giỏ hàng
+            updateCartCount();
+
+            // Hiệu ứng thành công
+            $btn.html('<i class="bi bi-check2 me-2"></i>Đã thêm');
+            $btn.removeClass('btn-outline-primary').addClass('btn-success');
+
+            // Hiển thị thông báo
+            showToast('Đã thêm sản phẩm vào giỏ hàng!', 'success');
+
+            // Reset về trạng thái ban đầu sau 2 giây
+            setTimeout(function() {
+                $btn.html(originalText);
+                $btn.attr('class', originalClass);
+                $btn.prop('disabled', false);
+            }, 2000);
+        },
+        error: function (xhr, status, error) {
+            // Reset về trạng thái ban đầu
+            $btn.html(originalText);
+            $btn.attr('class', originalClass);
+            $btn.prop('disabled', false);
+
+            // Kiểm tra nếu lỗi là do chưa đăng nhập
+            if (xhr.status === 401) {
+                // Chuyển đến trang đăng nhập
+                window.location.href = '@Url.Action("Login", "User")' +
+                                      '?returnUrl=' + encodeURIComponent(window.location.pathname);
+                return;
+            }
+
+            showToast('Có lỗi xảy ra, vui lòng thử lại!', 'error');
+        }
+    });
+});
+
+// Hàm cập nhật số lượng giỏ hàng
+function updateCartCount() {
+    $.ajax({
+        url: '@Url.Action("GetCartCount", "Cart")',
+        type: 'GET',
+        success: function (count) {
+            if ($('#cartCount').length) {
+                $('#cartCount').text(count);
+                if (count > 0) {
+                    $('#cartCount').addClass('badge-primary').removeClass('badge-secondary');
+                }
+            }
+        }
+    });
+}
+
+// Hàm hiển thị thông báo
+function showToast(message, type = 'info') {
+    var icon = '';
+    var bgColor = '';
+
+    switch (type) {
+        case 'success':
+            icon = 'bi-check-circle';
+            bgColor = 'bg-success';
+            break;
+        case 'error':
+            icon = 'bi-exclamation-circle';
+            bgColor = 'bg-danger';
+            break;
+        case 'warning':
+            icon = 'bi-exclamation-triangle';
+            bgColor = 'bg-warning';
+            break;
+        default:
+            icon = 'bi-info-circle';
+            bgColor = 'bg-info';
+    }
+
+    var toastHtml = `
+        <div class="toast align-items-center text-white ${bgColor} border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="bi ${icon} me-2"></i>${message}
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    `;
+
+    var $toast = $(toastHtml);
+
+    // Tạo container nếu chưa có
+    if ($('.toast-container').length === 0) {
+        $('body').append('<div class="toast-container position-fixed bottom-0 end-0 p-3"></div>');
+    }
+
+    $('.toast-container').append($toast);
+
+    var bsToast = new bootstrap.Toast($toast[0], {
+        delay: 3000
+    });
+    bsToast.show();
+
+    // Xóa toast sau khi ẩn
+    $toast.on('hidden.bs.toast', function () {
+        $(this).remove();
+    });
+}
+
+            // Hàm hiển thị thông báo
+            function showToast(message, type = 'info') {
+                var icon = '';
+                var bgColor = '';
+
+                switch (type) {
+                    case 'success':
+                        icon = 'bi-check-circle';
+                        bgColor = 'bg-success';
+                        break;
+                    case 'error':
+                        icon = 'bi-exclamation-circle';
+                        bgColor = 'bg-danger';
+                        break;
+                    default:
+                        icon = 'bi-info-circle';
+                        bgColor = 'bg-info';
+                }
+
+                var toastHtml = `
+                    <div class="toast align-items-center text-white ${bgColor} border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                        <div class="d-flex">
+                            <div class="toast-body">
+                                <i class="bi ${icon} me-2"></i>${message}
+                            </div>
+                            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                        </div>
+                    </div>
+                `;
+
+                var $toast = $(toastHtml);
+                $('.toast-container').append($toast);
+
+                var bsToast = new bootstrap.Toast($toast[0], {
+                    delay: 3000
+                });
+                bsToast.show();
+
+                // Xóa toast sau khi ẩn
+                $toast.on('hidden.bs.toast', function () {
+                    $(this).remove();
+                });
+            }
+        });
+    </script>
+}

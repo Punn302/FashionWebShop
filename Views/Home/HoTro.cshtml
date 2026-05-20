@@ -1,0 +1,91 @@
+﻿@model List<Web_Shop.tblTinNhanHoTro>
+@{
+    ViewBag.Title = "Hỗ trợ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var user = Session["User"] as Web_Shop.tblKhachHang;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Hỗ trợ khách hàng</h2>
+
+    <!-- Hiển thị thông báo -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle me-2"></i>@TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Khung chat -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Chat với hỗ trợ viên</h5>
+                </div>
+                <div class="card-body p-0">
+                    <!-- Hiển thị tin nhắn -->
+                    <div style="max-height: 400px; overflow-y: auto; padding: 20px;">
+                        @if (Model.Any())
+                        {
+                            foreach (var msg in Model)
+                            {
+                                <div class="d-flex mb-3 @(msg.NguoiGui == "KH" ? "justify-content-end" : "justify-content-start")">
+                                    <div class="@(msg.NguoiGui == "KH" ? "bg-primary text-white" : "bg-light text-dark") rounded-3 p-3"
+                                         style="max-width: 70%;">
+                                        <div class="fw-bold small">@(msg.NguoiGui == "KH" ? "Bạn" : "Hỗ trợ viên")</div>
+                                        <div class="mb-1">@msg.NoiDung</div>
+                                        <div class="small @(msg.NguoiGui == "KH" ? "text-white-50" : "text-muted")">
+                                            @msg.NgayGui
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p class="text-muted text-center">Chưa có tin nhắn nào. Hãy gửi tin nhắn đầu tiên!</p>
+                        }
+                    </div>
+
+                    <!-- Form gửi tin nhắn -->
+                    <div class="border-top p-3">
+                        @using (Html.BeginForm("GuiTinNhanHoTro", "Home", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            <div class="input-group">
+                                <textarea name="noiDung" class="form-control" rows="2"
+                                          placeholder="Nhập tin nhắn của bạn..." required></textarea>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-send"></i>
+                                </button>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Thông tin hỗ trợ</h5>
+                </div>
+                <div class="card-body">
+                    <p><i class="bi bi-telephone me-2"></i>Hotline: 1900 1234</p>
+                    <p><i class="bi bi-envelope me-2"></i>Email: support@thoitrang.com</p>
+                    <p><i class="bi bi-clock me-2"></i>Thời gian: 8:00 - 22:00</p>
+                    <p class="text-muted small">Chúng tôi sẽ phản hồi trong vòng 24h</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

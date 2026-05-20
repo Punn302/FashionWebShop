@@ -1,0 +1,65 @@
+﻿@model Web_Shop.tblSanPham
+@{
+    ViewBag.Title = "Xác nhận xóa sản phẩm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="p-6">
+    <div class="max-w-2xl mx-auto">
+        <div class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-xl font-bold text-red-600 mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined">warning</span>
+                Xác nhận xóa sản phẩm
+            </h2>
+
+            <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+                <p class="text-red-800 font-medium">
+                    <span class="material-symbols-outlined text-lg align-middle">error</span>
+                    Cảnh báo: Bạn sắp xóa vĩnh viễn một sản phẩm!
+                </p>
+                <p class="text-red-600 mt-2">
+                    Hành động này không thể hoàn tác. Tất cả dữ liệu liên quan đến sản phẩm này sẽ bị xóa vĩnh viễn.
+                </p>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="font-semibold text-gray-700 mb-2">Thông tin sản phẩm sẽ bị xóa:</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-sm text-gray-500">Tên sản phẩm:</label>
+                        <p class="font-medium">@Model.TenSP</p>
+                    </div>
+                    <div>
+                        <label class="text-sm text-gray-500">Mã sản phẩm:</label>
+                        <p class="font-medium">SP@(Model.MaSP.ToString("D4"))</p>
+                    </div>
+                    <div>
+                        <label class="text-sm text-gray-500">Giá bán:</label>
+                        <p class="font-medium">@string.Format("{0:N0}", Model.GiaBan)₫</p>
+                    </div>
+                    <div>
+                        <label class="text-sm text-gray-500">Tồn kho:</label>
+                        <p class="font-medium">@Model.SoLuongTon sản phẩm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-3">
+                <a href="@Url.Action("SanPham")"
+                   class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                    Hủy bỏ
+                </a>
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit"
+                            class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors flex items-center gap-2">
+                        <span class="material-symbols-outlined">delete_forever</span>
+                        Xác nhận xóa vĩnh viễn
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+</div>

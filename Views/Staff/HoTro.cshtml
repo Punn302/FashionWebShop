@@ -1,0 +1,214 @@
+﻿@model List<Web_Shop.tblTinNhanHoTro>
+@{
+    ViewBag.Title = "Hỗ trợ khách hàng";
+    Layout = "~/Views/Shared/_StaffLayout.cshtml";
+
+    // Tính số KH chưa phản hồi
+    var khachHangChuaPhanHoi = Model
+        .Where(x => x.tblKhachHang != null)
+        .GroupBy(x => x.MaKH)
+        .Count(g => g.All(x => x.NguoiGui == "KH"));
+
+    // Danh sách khách hàng với trạng thái phản hồi
+    var khachHangList = Model
+        .Where(x => x.tblKhachHang != null)
+        .GroupBy(x => x.MaKH)
+        .Select(g => new
+        {
+            KhachHang = g.First().tblKhachHang,
+            LastMessage = g.OrderByDescending(x => x.NgayGui).First(),
+            ChuaPhanHoi = g.All(x => x.NguoiGui == "KH"), // TRUE nếu chưa có phản hồi từ NV
+            CoTinMoi = g.Any(x => x.NguoiGui == "KH" && x.NgayGui > DateTime.Now.AddHours(-24))
+        })
+        .ToList();
+
+    // Áp dụng bộ lọc
+    if (ViewBag.FilterType == "chuaPhanHoi")
+    {
+        khachHangList = khachHangList.Where(x => x.ChuaPhanHoi).ToList();
+    }
+    else if (ViewBag.FilterType == "daPhanHoi")
+    {
+        khachHangList = khachHangList.Where(x => !x.ChuaPhanHoi).ToList();
+    }
+}
+
+<div class="p-6">
+    <h1 class="text-2xl font-bold text-gray-900 mb-6">Hỗ trợ Khách hàng</h1>
+
+    <!-- Thanh tìm kiếm -->
+    <div class="bg-white rounded-lg shadow p-4 mb-6">
+        @using (Html.BeginForm("HoTro", "Staff", FormMethod.Get))
+        {
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <input type="text" name="searchString" value="@ViewBag.SearchString"
+                           placeholder="Tìm theo tên KH..."
+                           class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                </div>
+                <div>
+                    <select name="filterType" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                        <option value="">Tất cả tin nhắn</option>
+                        <option value="chuaPhanHoi" @(ViewBag.FilterType == "chuaPhanHoi" ? "selected" : "")>Chưa phản hồi</option>
+                        <option value="daPhanHoi" @(ViewBag.FilterType == "daPhanHoi" ? "selected" : "")>Đã phản hồi</option>
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <button type="submit" class="w-full bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-dark transition-colors">
+                        Tìm kiếm
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Danh sách khách hàng -->
+        <div class="bg-white rounded-lg shadow">
+            <div class="p-4 border-b">
+                <h3 class="font-semibold text-gray-900">Khách hàng</h3>
+                <div class="text-sm text-gray-500">
+                    <span class="text-red-500 font-semibold">@khachHangChuaPhanHoi chưa phản hồi</span>
+                </div>
+            </div>
+            <div class="max-h-96 overflow-y-auto">
+                @foreach (var item in khachHangList)
+                {
+                    <div class="p-4 border-b hover:bg-gray-50 cursor-pointer relative"
+                         onclick="location.href='@Url.Action("HoTro", "Staff", new { searchString = item.KhachHang.TenKH })'">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                <span class="material-symbols-outlined text-blue-600">person</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-semibold text-gray-900">@item.KhachHang.TenKH</div>
+                                <div class="text-sm text-gray-500 truncate">@item.LastMessage.NoiDung</div>
+                                <div class="text-xs text-gray-400 mt-1">
+                                    @item.LastMessage.NgayGui
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chỉ hiển thị "Mới" khi CHƯA có phản hồi từ NV -->
+                        @if (item.ChuaPhanHoi)
+                        {
+                            <div class="absolute top-3 right-3">
+                                <span class="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white bg-red-500 rounded-full">
+                                    Mới
+                                </span>
+                            </div>
+                        }
+
+                        <!-- Hiển thị dot xanh khi có tin nhắn mới trong 24h -->
+                        @if (item.CoTinMoi)
+                        {
+                            <div class="absolute bottom-3 right-3">
+                                <span class="inline-flex items-center justify-center w-3 h-3 bg-green-500 rounded-full"></span>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Khung chat -->
+        <div class="lg:col-span-2">
+            <div class="bg-white rounded-lg shadow">
+                <div class="p-4 border-b">
+                    @if (!string.IsNullOrEmpty(ViewBag.SearchString))
+                    {
+                        <h3 class="font-semibold text-gray-900">Chat với @ViewBag.SearchString</h3>
+                    }
+                    else
+                    {
+                        <h3 class="font-semibold text-gray-900">Chọn khách hàng để chat</h3>
+                    }
+                </div>
+
+                <!-- Hiển thị tin nhắn -->
+                <div class="p-4 max-h-96 overflow-y-auto">
+                    @foreach (var tinNhan in Model.Where(x => x.tblKhachHang != null && x.tblKhachHang.TenKH.Contains(ViewBag.SearchString ?? "")).OrderBy(x => x.NgayGui))
+                    {
+                        <div class="flex @(tinNhan.NguoiGui == "KH" ? "justify-start" : "justify-end") mb-4">
+                            <div class="max-w-xs lg:max-w-md @(tinNhan.NguoiGui == "KH" ? "bg-blue-100" : "bg-green-100") rounded-lg p-3">
+                                <div class="text-sm @(tinNhan.NguoiGui == "KH" ? "text-blue-800" : "text-green-800")">
+                                    @tinNhan.NoiDung
+                                </div>
+                                <div class="text-xs @(tinNhan.NguoiGui == "KH" ? "text-blue-600" : "text-green-600") mt-1">
+                                    @tinNhan.NgayGui
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Form phản hồi -->
+                @if (!string.IsNullOrEmpty(ViewBag.SearchString))
+                {
+                    var khachHang = Model.FirstOrDefault(x => x.tblKhachHang != null && x.tblKhachHang.TenKH.Contains(ViewBag.SearchString))?.tblKhachHang;
+                    if (khachHang != null)
+                    {
+                        <div class="p-4 border-t">
+                            @using (Html.BeginForm("PhanHoi", "Staff", FormMethod.Post))
+                            {
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="maKH" value="@khachHang.MaKH" />
+                                <div class="flex gap-2">
+                                    <input type="text" name="noiDungPhanHoi"
+                                           placeholder="Nhập phản hồi..."
+                                           class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
+                                           required>
+                                    <button type="submit" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-dark transition-colors">
+                                        Gửi
+                                    </button>
+                                </div>
+                            }
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Phân trang -->
+    @if (ViewBag.TotalPages > 1)
+    {
+        <div class="bg-white px-4 py-3 flex items-center justify-between border-t border-gray-200 sm:px-6 mt-4 rounded-lg">
+            <div class="flex-1 flex justify-between items-center">
+                <div>
+                    <p class="text-sm text-gray-700">
+                        Hiển thị <span class="font-medium">@ViewBag.StartItem</span> đến <span class="font-medium">@ViewBag.EndItem</span>
+                        của <span class="font-medium">@ViewBag.TotalItems</span> tin nhắn
+                    </p>
+                </div>
+                <div>
+                    <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px">
+                        @if (ViewBag.CurrentPage > 1)
+                        {
+                            <a href="@Url.Action("HoTro", new { page = ViewBag.CurrentPage - 1, searchString = ViewBag.SearchString })"
+                               class="relative inline-flex items-center px-3 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                ‹
+                            </a>
+                        }
+
+                        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                        {
+                            <a href="@Url.Action("HoTro", new { page = i, searchString = ViewBag.SearchString })"
+                               class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium @(i == ViewBag.CurrentPage ? "text-primary bg-primary/10" : "text-gray-700 hover:bg-gray-50")">
+                                @i
+                            </a>
+                        }
+
+                        @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                        {
+                            <a href="@Url.Action("HoTro", new { page = ViewBag.CurrentPage + 1, searchString = ViewBag.SearchString })"
+                               class="relative inline-flex items-center px-3 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                ›
+                            </a>
+                        }
+                    </nav>
+                </div>
+            </div>
+        </div>
+    }
+</div>

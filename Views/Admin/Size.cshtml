@@ -1,0 +1,112 @@
+﻿@model List<Web_Shop.tblSize>
+@{
+    ViewBag.Title = "Quản lý Size";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-gray-900">Quản lý Size</h1>
+        <a href="@Url.Action("ThemSize", "Admin")"
+           class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-dark transition-colors flex items-center gap-2">
+            <span class="material-symbols-outlined text-lg">add</span>
+            Thêm Size
+        </a>
+    </div>
+
+    <!-- Thông báo -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="mb-4 p-4 bg-green-50 text-green-700 rounded-lg">
+            @TempData["Success"]
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="mb-4 p-4 bg-red-50 text-red-700 rounded-lg">
+            @TempData["Error"]
+        </div>
+    }
+
+    <!-- Bảng Size -->
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tên Size</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Mô tả</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    @foreach (var size in Model)
+                    {
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-semibold text-gray-900">#@size.MaSize</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-3 py-1 inline-flex text-sm leading-5 font-semibold rounded-full bg-blue-100 text-blue-800 border border-blue-200">
+                                    @size.TenSize
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm text-gray-500">@size.MoTa</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                <div class="flex items-center gap-3">
+                                    <a href="@Url.Action("SuaSize", "Admin", new { id = size.MaSize })"
+                                       class="text-blue-600 hover:text-blue-900 flex items-center gap-1 transition-colors">
+                                        <span class="material-symbols-outlined text-lg">edit</span>
+                                        Sửa
+                                    </a>
+                                    <span class="text-gray-300">|</span>
+
+                                    @using (Html.BeginForm("XoaSize", "Admin", new { id = size.MaSize }, FormMethod.Post,
+                                           new { @class = "inline", onsubmit = "return confirm('Bạn có chắc muốn xóa size này?');" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit"
+                                                class="text-red-600 hover:text-red-900 flex items-center gap-1 transition-colors bg-transparent border-none cursor-pointer">
+                                            <span class="material-symbols-outlined text-lg">delete</span>
+                                            Xóa
+                                        </button>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    function xoaSize(id, ten) {
+        if (confirm(`Bạn có chắc chắn muốn xóa size "${ten}"?`)) {
+            fetch('@Url.Action("XoaSize", "Admin")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                },
+                body: JSON.stringify({ id: id })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    location.reload();
+                } else {
+                    alert(data.message);
+                }
+            })
+            .catch(error => {
+                alert('Có lỗi xảy ra: ' + error);
+            });
+        }
+    }
+</script>

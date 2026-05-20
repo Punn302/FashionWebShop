@@ -1,0 +1,113 @@
+﻿@model Web_Shop.Models.ChiTietDonHangViewModel
+@{
+    ViewBag.Title = "Chi tiết đơn hàng #" + Model.MaHD;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Chi tiết đơn hàng #@Model.MaHD</h2>
+        <a href="@Url.Action("DonHang", "User")" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>Quay lại
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="fw-bold mb-0">Sản phẩm đã đặt</h5>
+                </div>
+                <div class="card-body">
+                    @foreach (var item in Model.ChiTiet)
+                    {
+                        <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
+                            <img src="@Url.Content("~/Content/Images/SanPham/" + item.AnhDaiDien)"
+                                 class="me-3 rounded" width="80" height="80" style="object-fit: cover;">
+                            <div class="flex-grow-1">
+                                <h6 class="fw-bold mb-1">@item.TenSP</h6>
+                                <small class="text-muted">Size: @item.TenSize | Màu: @item.TenMau</small>
+                                <div class="mt-2">
+                                    <span class="fw-bold">@string.Format("{0:N0}", item.GiaBan) VNĐ</span>
+                                    <span class="text-muted mx-2">×</span>
+                                    <span class="text-muted">@item.SoLuong</span>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <div class="fw-bold text-success">@string.Format("{0:N0}", item.ThanhTien) VNĐ</div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white fw-bold">
+                    <i class="bi bi-info-circle me-2"></i>Thông tin đơn hàng
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <strong>Trạng thái:</strong>
+                        <span class="badge float-end
+                            @(Model.TinhTrang == "Đã giao thành công" ? "bg-success" :
+                              Model.TinhTrang == "Đang giao hàng" ? "bg-primary" :
+                              Model.TinhTrang == "Đã hủy" ? "bg-danger" : "bg-warning")">
+                            @Model.TinhTrang
+                        </span>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Ngày đặt:</strong>
+                        <span class="float-end">@Model.NgayLap.ToString("dd/MM/yyyy HH:mm")</span>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Phương thức TT:</strong>
+                        <span class="float-end">@Model.TenPhuongThucTT</span>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Thanh toán:</strong>
+                        <span class="badge float-end @(Model.DaThanhToan ? "bg-success" : "bg-warning")">
+                            @(Model.DaThanhToan ? "Đã thanh toán" : "Chưa thanh toán")
+                        </span>
+                    </div>
+                    <hr>
+                    <div class="mb-3">
+                        <strong>Địa chỉ giao hàng:</strong>
+                        <p class="text-muted mb-0">@Model.DiaChiGiaoHang</p>
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.GhiChu))
+                    {
+                        <div class="mb-3">
+                            <strong>Ghi chú:</strong>
+                            <p class="text-muted mb-0">@Model.GhiChu</p>
+                        </div>
+                    }
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Tổng tiền hàng:</span>
+                        <span>@string.Format("{0:N0}", Model.TongTien - Model.PhiVanChuyen) VNĐ</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Phí vận chuyển:</span>
+                        <span>
+                            @if (Model.PhiVanChuyen == 0)
+                            {
+                                <span class="text-success">Miễn phí</span>
+                            }
+                            else
+                            {
+                                @(string.Format("{0:N0}", Model.PhiVanChuyen)) <text>VNĐ</text>
+                            }
+                        </span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between fs-5 text-danger">
+                        <strong>Tổng thanh toán:</strong>
+                        <strong>@string.Format("{0:N0}", Model.TongTien) VNĐ</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

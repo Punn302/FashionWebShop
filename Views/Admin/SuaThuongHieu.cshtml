@@ -1,0 +1,51 @@
+﻿@model Web_Shop.tblThuongHieu
+@{
+    ViewBag.Title = "Sửa thương hiệu";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="p-6">
+    <div class="max-w-2xl mx-auto">
+        <div class="bg-white rounded-lg shadow p-6">
+            <h1 class="text-2xl font-bold text-gray-900 mb-6">Sửa thương hiệu </h1>
+
+            @using (Html.BeginForm("SuaThuongHieu", "Admin", FormMethod.Post, new { @class = "space-y-6" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Tên thương hiệu *</label>
+                    @Html.TextBoxFor(m => m.TenThuongHieu, new
+                    {
+                        @class = "w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent",
+                        required = "required",
+                        placeholder = "Nhập tên thương hiệu"
+                    })
+                    @Html.ValidationMessageFor(m => m.TenThuongHieu, "", new { @class = "text-red-500 text-sm" })
+                </div>
+
+                <div>
+                    <label class="flex items-center">
+                        <input type="checkbox" name="TrangThai" value="true"
+                               @(Model?.TrangThai == true ? "checked" : "")
+                               class="rounded border-gray-300 text-primary focus:ring-primary" />
+                        <input type="hidden" name="TrangThai" value="false" />
+                        <span class="ml-2 text-sm text-gray-700">Hiển thị/Kích hoạt</span>
+                    </label>
+                </div>
+
+                <div class="flex gap-3 pt-4">
+                    <a href="@Url.Action("ThuongHieu", "Admin")"
+                       class="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400 transition-colors text-center">
+                        Hủy bỏ
+                    </a>
+                    <button type="submit"
+                            class="flex-1 bg-primary text-white py-2 rounded-lg hover:bg-primary-dark transition-colors flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-lg">save</span>
+                        Lưu thương hiệu
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>

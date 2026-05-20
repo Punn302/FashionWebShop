@@ -1,0 +1,48 @@
+﻿@{
+    var files = ViewBag.BaoCaoFiles as List<FileInfo>;
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="p-6">
+    <h1 class="text-2xl font-bold text-gray-900 mb-6">Báo cáo từ Staff</h1>
+
+    @if (files != null && files.Any())
+    {
+        <table class="min-w-full bg-white shadow rounded-lg">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="py-3 px-4 text-left">Tên file</th>
+                    <th class="py-3 px-4 text-left">Kích thước</th>
+                    <th class="py-3 px-4 text-left">Ngày tạo</th>
+                    <th class="py-3 px-4 text-left">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var file in files)
+                {
+                    <tr class="border-t">
+                        <td class="py-3 px-4">@file.Name</td>
+                        <td class="py-3 px-4">@((file.Length / 1024.0).ToString("0.0")) KB</td>
+                        <td class="py-3 px-4">@file.CreationTime.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="py-3 px-4">
+                            <a href="@Url.Action("XemBaoCao", new { fileName = file.Name })" class="text-blue-600 mr-3">Xem</a>
+                            <a href="@Url.Action("DownloadBaoCao", new { fileName = file.Name })" class="text-green-600 mr-3">Tải</a>
+                            <a href="@Url.Action("XoaBaoCao", new { fileName = file.Name })"
+                               onclick="return confirm('Xóa @file.Name?')"
+                               class="text-red-600">Xóa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p class="text-gray-500 text-center py-8">Chưa có báo cáo nào</p>
+    }
+    <!-- Hướng dẫn -->
+    <div class="mt-6 text-sm text-gray-500">
+        
+        <p>👨‍💼 Admin có thể tải về từ trang quản lý báo cáo</p>
+    </div>
+</div>

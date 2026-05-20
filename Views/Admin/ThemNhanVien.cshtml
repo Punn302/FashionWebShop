@@ -1,0 +1,157 @@
+﻿@model Web_Shop.Models.NhanVienCRUDViewModel
+@{
+    ViewBag.Title = "Thêm nhân viên";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="p-6">
+    <div class="max-w-4xl mx-auto">
+        <div class="bg-white rounded-lg shadow p-6">
+            <h1 class="text-2xl font-bold text-gray-900 mb-6">Thêm nhân viên mới</h1>
+
+            @using (Html.BeginForm("ThemNhanVien", "Admin", FormMethod.Post, new { @class = "space-y-6" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <!-- Thông báo lỗi -->
+                @Html.ValidationSummary(true, "", new { @class = "text-red-500 bg-red-50 p-3 rounded-lg" })
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Tên nhân viên -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Tên nhân viên <span class="text-red-500">*</span>
+                        </label>
+                        @Html.TextBoxFor(m => m.TenNV, new
+                        {
+                            @class = "w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent",
+                            placeholder = "Nhập tên nhân viên"
+                        })
+                        @Html.ValidationMessageFor(m => m.TenNV, "", new { @class = "text-red-500 text-sm mt-1" })
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Email <span class="text-red-500">*</span>
+                        </label>
+                        @Html.TextBoxFor(m => m.Email, new
+                        {
+                            @class = "w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent",
+                            placeholder = "example@company.com",
+                            type = "email"
+                        })
+                        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-red-500 text-sm mt-1" })
+                    </div>
+
+                    <!-- Mật khẩu -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Mật khẩu <span class="text-red-500">*</span>
+                        </label>
+                        @Html.PasswordFor(m => m.MatKhau, new
+                        {
+                            @class = "w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent",
+                            placeholder = "Ít nhất 6 ký tự"
+                        })
+                        @Html.ValidationMessageFor(m => m.MatKhau, "", new { @class = "text-red-500 text-sm mt-1" })
+                    </div>
+
+                    <!-- Xác nhận mật khẩu -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Xác nhận mật khẩu <span class="text-red-500">*</span>
+                        </label>
+                        @Html.PasswordFor(m => m.XacNhanMatKhau, new
+                        {
+                            @class = "w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent",
+                            placeholder = "Nhập lại mật khẩu"
+                        })
+                        @Html.ValidationMessageFor(m => m.XacNhanMatKhau, "", new { @class = "text-red-500 text-sm mt-1" })
+                    </div>
+
+                    <!-- Điện thoại -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Điện thoại</label>
+                        @Html.TextBoxFor(m => m.DienThoai, new
+                        {
+                            @class = "w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent",
+                            placeholder = "0123456789"
+                        })
+                    </div>
+
+                    <!-- Giới tính -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Giới tính</label>
+                        <select name="GioiTinh" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">Chọn giới tính</option>
+                            <option value="Nam">Nam</option>
+                            <option value="Nữ">Nữ</option>
+                            <option value="Khác">Khác</option>
+                        </select>
+                    </div>
+
+                    <!-- Ngày sinh -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Ngày sinh</label>
+                        @Html.TextBoxFor(m => m.NgaySinh, "{0:yyyy-MM-dd}", new
+                        {
+                            @class = "w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent",
+                            type = "date"
+                        })
+                    </div>
+
+                    <!-- Vai trò -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Vai trò <span class="text-red-500">*</span>
+                        </label>
+                        <select name="VaiTro" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">Chọn vai trò</option>
+                            @foreach (var vaiTro in ViewBag.VaiTroList)
+                            {
+                                <option value="@vaiTro.IDVaiTro">@vaiTro.TenVaiTro</option>
+                            }
+                        </select>
+                        @Html.ValidationMessageFor(m => m.VaiTro, "", new { @class = "text-red-500 text-sm mt-1" })
+                    </div>
+                </div>
+
+                <!-- Trạng thái -->
+                <div class="pt-4">
+                    <label class="flex items-center">
+                        <input type="checkbox" name="TrangThai" value="true" checked
+                               class="rounded border-gray-300 text-primary focus:ring-primary" />
+                        <input type="hidden" name="TrangThai" value="false" />
+                        <span class="ml-2 text-sm text-gray-700">Nhân viên đang làm việc</span>
+                    </label>
+                </div>
+
+                <!-- Nút hành động -->
+                <div class="flex gap-3 pt-6 border-t border-gray-200">
+                    <a href="@Url.Action("NhanVien", "Admin")"
+                       class="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400 transition-colors text-center">
+                        Hủy bỏ
+                    </a>
+                    <button type="submit"
+                            class="flex-1 bg-primary text-white py-2 rounded-lg hover:bg-primary-dark transition-colors flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-lg">person_add</span>
+                        Thêm nhân viên
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Date picker
+        $(function() {
+            // Set max date cho ngày sinh (ít nhất 18 tuổi)
+            var today = new Date();
+            var maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+            $('#NgaySinh').attr('max', maxDate.toISOString().split('T')[0]);
+        });
+    </script>
+}

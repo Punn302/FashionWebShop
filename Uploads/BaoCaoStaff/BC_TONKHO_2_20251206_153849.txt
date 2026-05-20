@@ -1,0 +1,13 @@
+﻿BÁO CÁO TỒN KHO - 06/12/2025
+==================================================
+
+Nhân viên: Trần Thị Quản Lý (Mã: 2)
+
+DANH SÁCH SẢN PHẨM SẮP HẾT HÀNG:
+--------------------------------------------------
+ĐỀ XUẤT:
+- Kiểm tra và nhập thêm hàng cho các sản phẩm trên
+- Ưu tiên sản phẩm có số lượng tồn dưới 5
+
+Người báo cáo: Trần Thị Quản Lý
+Thời gian: 06/12/2025 15:38

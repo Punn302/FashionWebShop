@@ -1,0 +1,122 @@
+﻿@model Web_Shop.tblKhachHang
+@{
+    ViewBag.Title = "Tài khoản của tôi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Tài khoản của tôi</h2>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white fw-bold">
+                    <i class="bi bi-person-circle me-2"></i>Thông tin cá nhân
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm("CapNhatTaiKhoan", "User", FormMethod.Post))
+                    {
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Họ và tên</label>
+                                <input type="text" class="form-control" name="TenKH" value="@Model.TenKH" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Email</label>
+                                <input type="email" class="form-control" name="Email" value="@Model.Email" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Số điện thoại</label>
+                                <input type="tel" class="form-control" name="DienThoai" value="@Model.DienThoai">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Giới tính</label>
+                                <select class="form-select" name="GioiTinh">
+                                    <option value="">Chọn giới tính</option>
+                                    <option value="Nam" @(Model.GioiTinh == "Nam" ? "selected" : "")>Nam</option>
+                                    <option value="Nữ" @(Model.GioiTinh == "Nữ" ? "selected" : "")>Nữ</option>
+                                    <option value="Khác" @(Model.GioiTinh == "Khác" ? "selected" : "")>Khác</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Ngày sinh</label>
+                                <input type="date" class="form-control" name="NgaySinh"
+                                       value="@(Model.NgaySinh?.ToString("yyyy-MM-dd"))">
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label class="form-label fw-bold">Địa chỉ</label>
+                                <textarea class="form-control" name="DiaChi" rows="3">@Model.DiaChi</textarea>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle me-2"></i>Cập nhật thông tin
+                            </button>
+                            <a href="@Url.Action("DoiMatKhau", "User")" class="btn btn-outline-secondary">
+                                <i class="bi bi-shield-lock me-2"></i>Đổi mật khẩu
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-success text-white fw-bold">
+                    <i class="bi bi-graph-up me-2"></i>Thống kê
+                </div>
+                <div class="card-body">
+                    @{
+                        var data = new Web_Shop.QL_ThoiTrangEntities();
+                        var totalOrders = data.tblHoaDon.Count(x => x.MaKH == Model.MaKH);
+                        var totalSpent = data.tblHoaDon.Where(x => x.MaKH == Model.MaKH).Sum(x => x.TongTien) ?? 0;
+                    }
+                    <div class="text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-receipt fs-1 text-primary"></i>
+                            <h4 class="mt-2">@totalOrders</h4>
+                            <p class="text-muted mb-0">Đơn hàng</p>
+                        </div>
+                        <div class="mb-3">
+                            <i class="bi bi-currency-dollar fs-1 text-success"></i>
+                            <h4 class="mt-2">@string.Format("{0:N0}", totalSpent) VNĐ</h4>
+                            <p class="text-muted mb-0">Tổng chi tiêu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white fw-bold">
+                    <i class="bi bi-clock-history me-2"></i>Hoạt động gần đây
+                </div>
+                <div class="card-body">
+                    @{
+                        var recentOrders = data.tblHoaDon
+                            .Where(x => x.MaKH == Model.MaKH)
+                            .OrderByDescending(x => x.NgayLap)
+                            .Take(3)
+                            .ToList();
+                    }
+                    @if (recentOrders.Any())
+                    {
+                        foreach (var order in recentOrders)
+                        {
+                            <div class="mb-2">
+                                <small class="fw-bold">Đơn #@order.MaHD</small>
+                                <br>
+                                <small class="text-muted">@order.NgayLap - @string.Format("{0:N0}", order.TongTien) VNĐ</small>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">Chưa có hoạt động nào</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
