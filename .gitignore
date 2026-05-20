@@ -1,0 +1,39 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# NuGet packages
+packages/
+!packages/build/
+!packages/repositories.config
+
+# Logs
+*.log
+
+# ASP.NET local data and generated content
+App_Data/
+Uploads/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Node / frontend artifacts if added later
+node_modules/
+dist/
+build/
+
+# JetBrains / VS Code
+.idea/
+.vscode/
